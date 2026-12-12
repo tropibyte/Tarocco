@@ -1,0 +1,32 @@
+<input format="1">
+  <snap name="ada"/>
+  <click x="560" y="80"/>
+  <snap name="alan"/>
+  <click x="560" y="240"/>
+  <reply>moth</reply>
+  <snap name="found"/>
+  <click x="560" y="240"/>
+  <reply>zebra</reply>
+  <reply>OK</reply>
+  <click x="560" y="140"/>
+  <snap name="new"/>
+  <click x="300" y="35"/>
+  <key name="select_all"/>
+  <type>Tim Berners-Lee	tim.example	Invented the web</type>
+  <reply>OK</reply>
+  <snap name="filled"/>
+  <click x="560" y="80"/>
+  <click x="560" y="180"/>
+  <reply>Cancel</reply>
+  <click x="560" y="180"/>
+  <reply>Delete</reply>
+  <snap name="deleted"/>
+  <click x="560" y="35"/>
+  <click x="560" y="180"/>
+  <reply>Delete</reply>
+  <click x="560" y="180"/>
+  <reply>Delete</reply>
+  <click x="560" y="180"/>
+  <reply>Delete</reply>
+  <snap name="last"/>
+</input>

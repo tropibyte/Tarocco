@@ -1,0 +1,93 @@
+@0 start
+= 319fabe35bb6f0e486ab2c99f34ae205
+@1 snap index
+# snap index 760x520 13934279b2c5b073
+= 319fabe35bb6f0e486ab2c99f34ae205
+@2 click 200,112
+= 693b04fdbac32bd340637d49c6e72d3c
+@3 snap person
+# snap person 760x520 199916087f1aa3e2
+= 693b04fdbac32bd340637d49c6e72d3c
+@4 click 590,410
+= 28da62c40962e505c1a2868ad9c52049
+@5 click 495,410
+= a5000933cec8fe502161cfaac4f3cd5f
+@6 click 470,34
+= c3f4abe46281a0534ee843fe16c005ae
+@7 type
+= 323858418ee38ac6206e3afa958cdca6
+@8 key return
+= bf302ac458d664223b4c48c1ca012561
+@9 snap search
+# snap search 760x520 dedbc478110b626a
+= bf302ac458d664223b4c48c1ca012561
+@10 click 660,34
+= c834fc296519a127ed66b17321b3fca6
+@11 click 357,75
+= fc54c2c894af78478c6ad6fa9b5da2ef
+@12 click 37,75
+= e45cdaa6fb9b06f5e78347c47f80ae53
+@13 click 640,160
+= 3f5fcc60af6b76b7904be8744cb8f3d6
+@14 click 640,116
+= 0d1465ae22702bb74c0853d535ca95bb
+@15 click 300,146
+= 8efb2384c981556269af0d15e1048c3c
+@16 type
+* beep
+? answer 'A phone number has digits, spaces and + - ( ) / .: call me' -> 'OK'
+= 86d1d43b438c75721a854310e2864eec
+@17 click 300,266
+= eba3483fce1a400af127fe900e824b76
+@18 key select_all
+= 1797c3dc34c5f05533cce6003fe771b7
+@19 type
+* beep
+? answer 'That does not look like an e-mail address: tim(at)cern' -> 'OK'
+= e2c3f1cf6ff625f0c1ea5a7759a09c75
+@20 key tab
+= 374e1d7bdc9812e147b64d41ac72d454
+@21 key select_all
+= 374e1d7bdc9812e147b64d41ac72d454
+@22 type
+= 991efb8019377d9b7a394419a0b633f1
+@23 click 200,98
+= 7c77d4c265217102424b8b73a24a8bf7
+@24 snap new_person
+# snap new_person 760x520 7b66a542f6233fbb
+= 7c77d4c265217102424b8b73a24a8bf7
+@25 click 495,410
+= d917eb833303ed83421fdbca7b8f9a35
+@26 click 640,336
+> first,last,company,phone,mobile,email,street,city,birthday,notes\u{a},,Home Computer Club,650 555 0199,,club@home.example,,Menlo Park,,\u{a}Ada,Lovelace,Analytical Engines,+44 20 7946 0001,,ada@engine.example,12 St James Sq,London,1815-12-10,Wrote the first program.\u{a}Alan,Turing,Bletchley Park,01908 640404,,alan@machine.example,,Wilmslow,1912-06-23,"Runner, too."\u{a}Émilie,du Châtelet,,,,emilie@cirey.example,,Cirey,1706-12-17,Translated Newton.\u{a}Grace,Hopper,Navy,,202-555-0143,grace@navy.example,,Arlington,1906-12-09,Found a moth.\u{a}Katherine,Johnson,NASA,757-555-0100,,kj@nasa.example,,Hampton,1918-08-26,\u{a}Srinivasa,Ramanujan,,,,,,Kumbakonam,1887-12-22,1729\u{a}Tim,Berners-Lee,CERN,+41 22 555 01 01,,tim@cern.example,,,1955-06-08,"Invented the web, ""by accident"",\u{a}he says."
+= c397e7da1014e060b65b7cd05359cd00
+@27 click 200,205
+= bc80027413a94e81d5bdb2276ceafe91
+@28 click 590,460
+? answer 'Delete Émilie du Châtelet?' -> 'Cancel'
+= b4b24dbd70ae9f1eea38eff404f931c9
+@29 click 590,460
+? answer 'Delete Émilie du Châtelet?' -> 'Delete'
+= d71cd12300b890c15e05278193c92c2e
+@30 snap after_delete
+# snap after_delete 760x520 bd44857a1f463ae2
+= d71cd12300b890c15e05278193c92c2e
+@31 click 640,292
+> restored Émilie du Châtelet
+= abb866d54b196afc7cebfcc2deedda1b
+@32 click 495,410
+= 84a4f50a6ff66a9a3c8faed114d4ae18
+@33 snap restored
+# snap restored 760x520 99a1ac059733e560
+= 84a4f50a6ff66a9a3c8faed114d4ae18
+@34 send AddressBook import_line
+= ecf3596dcbf5c3d3301fc68cb1cce54b
+@35 send AddressBook import_line
+! BadEntry: expected 10 values, found 2
+!   at book.py:261 in import_line
+= ecf3596dcbf5c3d3301fc68cb1cce54b
+@36 send AddressBook set_search
+= 936000717bda3f5e30005d637f044d79
+@37 snap imported
+# snap imported 760x520 f8a31add1e448fe4
+= 936000717bda3f5e30005d637f044d79

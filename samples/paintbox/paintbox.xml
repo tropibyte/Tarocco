@@ -1,0 +1,50 @@
+<stack format="1" name="Paintbox" width="640" height="450" theme="light">
+  <script src="paintbox.py"/>
+  <image id="tree" src="tree.png"/>
+  <background id="plain" name="plain"/>
+  <background id="scene" name="scene">
+    <paint src="meadow.png"/>
+    <button id="ghost" name="ghost" rect="600,4,636,30" visible="false"/>
+    <field id="hidden" name="hidden" rect="4,4,40,30" visible="false" shared="true"><text>hidden</text></field>
+  </background>
+  <card id="c1" name="canvas" background="plain">
+    <button id="t0" name="browse" label="pointer" rect="16,12,80,42" style="roundrect" text_size="14" palette="true" hilite="true"/>
+    <button id="t1" name="pencil" label="pencil" rect="84,12,148,42" style="roundrect" text_size="14" palette="true"/>
+    <button id="t2" name="brush" label="brush" rect="152,12,216,42" style="roundrect" text_size="14" palette="true"/>
+    <button id="t3" name="eraser" label="eraser" rect="220,12,284,42" style="roundrect" text_size="14" palette="true"/>
+    <button id="t4" name="line" label="line" rect="288,12,352,42" style="roundrect" text_size="14" palette="true"/>
+    <button id="t5" name="rect" label="rect" rect="356,12,420,42" style="roundrect" text_size="14" palette="true"/>
+    <button id="t6" name="round" label="round" rect="424,12,488,42" style="roundrect" text_size="14" palette="true"/>
+    <button id="t7" name="oval" label="oval" rect="492,12,556,42" style="roundrect" text_size="14" palette="true"/>
+    <button id="t8" name="bucket" label="bucket" rect="560,12,624,42" style="roundrect" text_size="14" palette="true"/>
+    <button id="k0" name="ink1" label="" rect="16,50,42,74" style="rectangle" fill="black" radius="5" palette="true"/>
+    <button id="k1" name="ink2" label="" rect="48,50,74,74" style="rectangle" fill="#c0362c" radius="5" palette="true"/>
+    <button id="k2" name="ink3" label="" rect="80,50,106,74" style="rectangle" fill="#d98a00" radius="5" palette="true"/>
+    <button id="k3" name="ink4" label="" rect="112,50,138,74" style="rectangle" fill="#2f9e44" radius="5" palette="true"/>
+    <button id="k4" name="ink5" label="" rect="144,50,170,74" style="rectangle" fill="#1c6fd4" radius="5" palette="true"/>
+    <button id="k5" name="ink6" label="" rect="176,50,202,74" style="rectangle" fill="#7a3fc4" radius="5" palette="true"/>
+    <button id="k6" name="ink7" label="" rect="208,50,234,74" style="rectangle" fill="white" radius="5" palette="true"/>
+    <button id="sm" name="thinner" label="–" rect="250,50,276,74" style="roundrect" text_size="14" palette="true"/>
+    <button id="sp" name="thicker" label="+" rect="280,50,306,74" style="roundrect" text_size="14" palette="true"/>
+    <button id="so" name="solid" label="solid" rect="314,50,378,74" style="checkbox" text_size="14" palette="true"/>
+    <button id="wi" name="wipe" label="wipe" rect="384,50,430,74" style="link" text_size="14" palette="true"/>
+    <field id="st" name="state" rect="430,48,626,76" style="transparent" lock_text="true" align="right" color="#56607a" text_size="14"><text>browse   black   4 px   outline</text></field>
+    <field id="hp" name="help" rect="16,412,520,440" style="transparent" lock_text="true" color="#8a93a6" text_size="13"><text>The palette works while you paint. Keys too: p v e l r o b f, 1–7, + -, s, w, t tree, Esc</text></field>
+    <button id="n1" name="go" label="Next card" rect="530,408,626,438" style="link"/>
+  </card>
+  <card id="c2" name="curves" background="plain">
+    <script src="curves.py"/>
+    <button id="n2" name="go" label="Next card" rect="530,408,626,438" style="link"/>
+    <button id="d2" name="draw" label="Draw" rect="420,408,516,438" style="default"/>
+  </card>
+  <card id="c3" name="tree" background="scene">
+    <script src="tree.py"/>
+    <button id="n3" name="go" label="Next card" rect="530,408,626,438" style="link"/>
+    <button id="d3" name="draw" label="Draw" rect="420,408,516,438" style="default"/>
+  </card>
+  <card id="c4" name="robot" background="plain">
+    <script src="robot.py"/>
+    <button id="n4" name="go" label="Next card" rect="530,408,626,438" style="link"/>
+    <button id="d4" name="draw" label="Draw" rect="420,408,516,438" style="default"/>
+  </card>
+</stack>

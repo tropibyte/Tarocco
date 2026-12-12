@@ -1,0 +1,31 @@
+<input format="1">
+  <snap name="buttons"/>
+  <mouse_move x="100" y="240"/>
+  <snap name="buttons_hover"/>
+  <mouse_down x="100" y="240"/>
+  <snap name="buttons_down"/>
+  <mouse_up x="100" y="240"/>
+  <click x="40" y="478"/>
+  <click x="40" y="540"/>
+  <snap name="buttons_toggled"/>
+  <key name="right"/>
+  <snap name="fields"/>
+  <click x="60" y="225"/>
+  <key name="home" shift="true"/>
+  <snap name="fields_focus"/>
+  <click x="60" y="225"/>
+  <click x="100" y="225" shift="true"/>
+  <key name="delete"/>
+  <snap name="fields_cut"/>
+  <click x="60" y="520"/>
+  <wheel x="60" y="520" n="60"/>
+  <key name="select_all"/>
+  <snap name="fields_scrolled"/>
+  <click x="410" y="595"/>
+  <key name="right"/>
+  <snap name="type"/>
+  <key name="escape"/>
+  <click x="815" y="300"/>
+  <key name="right"/>
+  <snap name="fonts"/>
+</input>

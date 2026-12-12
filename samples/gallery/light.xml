@@ -1,0 +1,132 @@
+<stack format="1" name="Gallery-light" width="820" height="600" theme="light">
+  <background id="bg"/>
+  <card id="c1" name="buttons" background="bg">
+    <field id="h0" name="h0" rect="20,8,200,32" style="transparent" lock_text="true" text_style="bold"><text>normal</text></field>
+    <field id="h1" name="h1" rect="220,8,400,32" style="transparent" lock_text="true" text_style="bold"><text>hilite</text></field>
+    <field id="h2" name="h2" rect="420,8,600,32" style="transparent" lock_text="true" text_style="bold"><text>disabled</text></field>
+    <field id="h3" name="h3" rect="620,8,800,32" style="transparent" lock_text="true" text_style="bold"><text>custom</text></field>
+    <button id="b00" name="transparent" rect="20,40,180,80" style="transparent" />
+    <button id="b01" name="transparent" rect="220,40,380,80" style="transparent" hilite="true"/>
+    <button id="b02" name="transparent" rect="420,40,580,80" style="transparent" enabled="false"/>
+    <button id="b03" name="transparent" rect="620,40,780,80" style="transparent" fill="#ffe2a8" color="#8a3b00" border="#d9822b" border_width="2" radius="14" text_style="bold italic"/>
+    <button id="b10" name="opaque" rect="20,100,180,140" style="opaque" />
+    <button id="b11" name="opaque" rect="220,100,380,140" style="opaque" hilite="true"/>
+    <button id="b12" name="opaque" rect="420,100,580,140" style="opaque" enabled="false"/>
+    <button id="b13" name="opaque" rect="620,100,780,140" style="opaque" fill="#ffe2a8" color="#8a3b00" border="#d9822b" border_width="2" radius="14" text_style="bold italic"/>
+    <button id="b20" name="rectangle" rect="20,160,180,200" style="rectangle" />
+    <button id="b21" name="rectangle" rect="220,160,380,200" style="rectangle" hilite="true"/>
+    <button id="b22" name="rectangle" rect="420,160,580,200" style="rectangle" enabled="false"/>
+    <button id="b23" name="rectangle" rect="620,160,780,200" style="rectangle" fill="#ffe2a8" color="#8a3b00" border="#d9822b" border_width="2" radius="14" text_style="bold italic"/>
+    <button id="b30" name="roundrect" rect="20,220,180,260" style="roundrect" />
+    <button id="b31" name="roundrect" rect="220,220,380,260" style="roundrect" hilite="true"/>
+    <button id="b32" name="roundrect" rect="420,220,580,260" style="roundrect" enabled="false"/>
+    <button id="b33" name="roundrect" rect="620,220,780,260" style="roundrect" fill="#ffe2a8" color="#8a3b00" border="#d9822b" border_width="2" radius="14" text_style="bold italic"/>
+    <button id="b40" name="shadow" rect="20,280,180,320" style="shadow" />
+    <button id="b41" name="shadow" rect="220,280,380,320" style="shadow" hilite="true"/>
+    <button id="b42" name="shadow" rect="420,280,580,320" style="shadow" enabled="false"/>
+    <button id="b43" name="shadow" rect="620,280,780,320" style="shadow" fill="#ffe2a8" color="#8a3b00" border="#d9822b" border_width="2" radius="14" text_style="bold italic"/>
+    <button id="b50" name="default" rect="20,340,180,380" style="default" />
+    <button id="b51" name="default" rect="220,340,380,380" style="default" hilite="true"/>
+    <button id="b52" name="default" rect="420,340,580,380" style="default" enabled="false"/>
+    <button id="b53" name="default" rect="620,340,780,380" style="default" fill="#ffe2a8" color="#8a3b00" border="#d9822b" border_width="2" radius="14" text_style="bold italic"/>
+    <button id="b60" name="link" rect="20,400,180,440" style="link" />
+    <button id="b61" name="link" rect="220,400,380,440" style="link" hilite="true"/>
+    <button id="b62" name="link" rect="420,400,580,440" style="link" enabled="false"/>
+    <button id="b63" name="link" rect="620,400,780,440" style="link" fill="#ffe2a8" color="#8a3b00" border="#d9822b" border_width="2" radius="14" text_style="bold italic"/>
+    <button id="b70" name="checkbox" rect="20,460,180,500" style="checkbox" />
+    <button id="b71" name="checkbox" rect="220,460,380,500" style="checkbox" hilite="true"/>
+    <button id="b72" name="checkbox" rect="420,460,580,500" style="checkbox" enabled="false"/>
+    <button id="b73" name="checkbox" rect="620,460,780,500" style="checkbox" fill="#ffe2a8" color="#8a3b00" border="#d9822b" border_width="2" radius="14" text_style="bold italic"/>
+    <button id="b80" name="radio" rect="20,520,180,560" style="radio" />
+    <button id="b81" name="radio" rect="220,520,380,560" style="radio" hilite="true"/>
+    <button id="b82" name="radio" rect="420,520,580,560" style="radio" enabled="false"/>
+    <button id="b83" name="radio" rect="620,520,780,560" style="radio" fill="#ffe2a8" color="#8a3b00" border="#d9822b" border_width="2" radius="14" text_style="bold italic"/>
+  </card>
+  <card id="c2" name="fields" background="bg">
+    <field id="f00" name="f00" rect="16,16,204,100" style="transparent" align="left" font="sans" text_size="16" text_style="plain"   ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f01" name="f01" rect="216,16,404,100" style="transparent" align="center" font="serif" text_size="17" text_style="italic" lock_text="true"  ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f02" name="f02" rect="416,16,604,100" style="transparent" align="right" font="mono" text_size="13" text_style="bold"   fill="#fff4d6" color="#553300" border="#e0a030" border_width="3" radius="12"><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f03" name="f03" rect="616,16,804,100" style="transparent" align="left" font="sans" text_size="15" text_style="underline"  wrap="false" ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f10" name="f10" rect="16,112,204,196" style="opaque" align="left" font="sans" text_size="16" text_style="plain"   ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f11" name="f11" rect="216,112,404,196" style="opaque" align="center" font="serif" text_size="17" text_style="italic" lock_text="true"  ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f12" name="f12" rect="416,112,604,196" style="opaque" align="right" font="mono" text_size="13" text_style="bold"   fill="#fff4d6" color="#553300" border="#e0a030" border_width="3" radius="12"><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f13" name="f13" rect="616,112,804,196" style="opaque" align="left" font="sans" text_size="15" text_style="underline"  wrap="false" ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f20" name="f20" rect="16,208,204,292" style="rectangle" align="left" font="sans" text_size="16" text_style="plain"   ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f21" name="f21" rect="216,208,404,292" style="rectangle" align="center" font="serif" text_size="17" text_style="italic" lock_text="true"  ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f22" name="f22" rect="416,208,604,292" style="rectangle" align="right" font="mono" text_size="13" text_style="bold"   fill="#fff4d6" color="#553300" border="#e0a030" border_width="3" radius="12"><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f23" name="f23" rect="616,208,804,292" style="rectangle" align="left" font="sans" text_size="15" text_style="underline"  wrap="false" ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f30" name="f30" rect="16,304,204,388" style="roundrect" align="left" font="sans" text_size="16" text_style="plain"   ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f31" name="f31" rect="216,304,404,388" style="roundrect" align="center" font="serif" text_size="17" text_style="italic" lock_text="true"  ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f32" name="f32" rect="416,304,604,388" style="roundrect" align="right" font="mono" text_size="13" text_style="bold"   fill="#fff4d6" color="#553300" border="#e0a030" border_width="3" radius="12"><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f33" name="f33" rect="616,304,804,388" style="roundrect" align="left" font="sans" text_size="15" text_style="underline"  wrap="false" ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f40" name="f40" rect="16,400,204,484" style="shadow" align="left" font="sans" text_size="16" text_style="plain"   ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f41" name="f41" rect="216,400,404,484" style="shadow" align="center" font="serif" text_size="17" text_style="italic" lock_text="true"  ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f42" name="f42" rect="416,400,604,484" style="shadow" align="right" font="mono" text_size="13" text_style="bold"   fill="#fff4d6" color="#553300" border="#e0a030" border_width="3" radius="12"><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f43" name="f43" rect="616,400,804,484" style="shadow" align="left" font="sans" text_size="15" text_style="underline"  wrap="false" ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓</text></field>
+    <field id="f50" name="f50" rect="16,496,204,580" style="scrolling" align="left" font="sans" text_size="16" text_style="plain"   ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓
+
+Second paragraph, long enough to need the scroll bar.
+line
+line
+line</text></field>
+    <field id="f51" name="f51" rect="216,496,404,580" style="scrolling" align="center" font="serif" text_size="17" text_style="italic" lock_text="true"  ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓
+
+Second paragraph, long enough to need the scroll bar.
+line
+line
+line</text></field>
+    <field id="f52" name="f52" rect="416,496,604,580" style="scrolling" align="right" font="mono" text_size="13" text_style="bold"   fill="#fff4d6" color="#553300" border="#e0a030" border_width="3" radius="12"><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓
+
+Second paragraph, long enough to need the scroll bar.
+line
+line
+line</text></field>
+    <field id="f53" name="f53" rect="616,496,804,580" style="scrolling" align="left" font="sans" text_size="15" text_style="underline"  wrap="false" ><text>The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. 0123456789 — “quotes”, é ü ñ Ω Ж → ✓
+
+Second paragraph, long enough to need the scroll bar.
+line
+line
+line</text></field>
+  </card>
+  <card id="c3" name="type" background="bg" fill="#20304a">
+    <field id="tsans9" name="t" rect="16,10,804,35" style="transparent" lock_text="true" font="sans" text_size="9" color="#dfe8ff" wrap="false"><text>sans 9: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tsans12" name="t" rect="16,39,804,67" style="transparent" lock_text="true" font="sans" text_size="12" color="#dfe8ff" wrap="false"><text>sans 12: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tsans16" name="t" rect="16,71,804,103" style="transparent" lock_text="true" font="sans" text_size="16" color="#dfe8ff" wrap="false"><text>sans 16: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tsans24" name="t" rect="16,107,804,147" style="transparent" lock_text="true" font="sans" text_size="24" color="#dfe8ff" wrap="false"><text>sans 24: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tsans36" name="t" rect="16,151,804,203" style="transparent" lock_text="true" font="sans" text_size="36" color="#dfe8ff" wrap="false"><text>sans 36: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tserif9" name="t" rect="16,207,804,232" style="transparent" lock_text="true" font="serif" text_size="9" color="#dfe8ff" wrap="false"><text>serif 9: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tserif12" name="t" rect="16,236,804,264" style="transparent" lock_text="true" font="serif" text_size="12" color="#dfe8ff" wrap="false"><text>serif 12: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tserif16" name="t" rect="16,268,804,300" style="transparent" lock_text="true" font="serif" text_size="16" color="#dfe8ff" wrap="false"><text>serif 16: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tserif24" name="t" rect="16,304,804,344" style="transparent" lock_text="true" font="serif" text_size="24" color="#dfe8ff" wrap="false"><text>serif 24: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tserif36" name="t" rect="16,348,804,400" style="transparent" lock_text="true" font="serif" text_size="36" color="#dfe8ff" wrap="false"><text>serif 36: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tmono9" name="t" rect="16,404,804,429" style="transparent" lock_text="true" font="mono" text_size="9" color="#dfe8ff" wrap="false"><text>mono 9: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tmono12" name="t" rect="16,433,804,461" style="transparent" lock_text="true" font="mono" text_size="12" color="#dfe8ff" wrap="false"><text>mono 12: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tmono16" name="t" rect="16,465,804,497" style="transparent" lock_text="true" font="mono" text_size="16" color="#dfe8ff" wrap="false"><text>mono 16: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tmono24" name="t" rect="16,501,804,541" style="transparent" lock_text="true" font="mono" text_size="24" color="#dfe8ff" wrap="false"><text>mono 24: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+    <field id="tmono36" name="t" rect="16,545,804,597" style="transparent" lock_text="true" font="mono" text_size="36" color="#dfe8ff" wrap="false"><text>mono 36: Hamburgefonstiv AVATAR fi 1234567890 @&amp;% «ßåéø» ☃</text></field>
+  </card>
+  <card id="c4" name="fonts" background="bg">
+    <field id="k0" name="k0" rect="20,14,560,54" style="transparent" lock_text="true" font="sans" text_size="20"><text>sans: Hamburgefonstiv 0123 é Ω Ж ☃ 漢</text></field>
+    <button id="q0" name="q0" label="sans" rect="580,16,800,50" style="roundrect" font="SANS" text_style="plain" text_size="16"/>
+    <field id="k1" name="k1" rect="20,58,560,98" style="transparent" lock_text="true" font="serif" text_size="20"><text>serif: Hamburgefonstiv 0123 é Ω Ж ☃ 漢</text></field>
+    <button id="q1" name="q1" label="serif" rect="580,60,800,94" style="roundrect" font="SERIF" text_style="bold" text_size="16"/>
+    <field id="k2" name="k2" rect="20,102,560,142" style="transparent" lock_text="true" font="mono" text_size="20"><text>mono: Hamburgefonstiv 0123 é Ω Ж ☃ 漢</text></field>
+    <button id="q2" name="q2" label="mono" rect="580,104,800,138" style="roundrect" font="MONO" text_style="italic" text_size="16"/>
+    <field id="k3" name="k3" rect="20,146,560,186" style="transparent" lock_text="true" font="Chicago" text_size="20"><text>Chicago: Hamburgefonstiv 0123 é Ω Ж ☃ 漢</text></field>
+    <button id="q3" name="q3" label="Chicago" rect="580,148,800,182" style="roundrect" font="CHICAGO" text_style="bold italic" text_size="16"/>
+    <field id="k4" name="k4" rect="20,190,560,230" style="transparent" lock_text="true" font="Geneva" text_size="20"><text>Geneva: Hamburgefonstiv 0123 é Ω Ж ☃ 漢</text></field>
+    <button id="q4" name="q4" label="Geneva" rect="580,192,800,226" style="roundrect" font="GENEVA" text_style="underline" text_size="16"/>
+    <field id="k5" name="k5" rect="20,234,560,274" style="transparent" lock_text="true" font="New York" text_size="20"><text>New York: Hamburgefonstiv 0123 é Ω Ж ☃ 漢</text></field>
+    <button id="q5" name="q5" label="New York" rect="580,236,800,270" style="roundrect" font="NEW YORK" text_style="plain" text_size="16"/>
+    <field id="k6" name="k6" rect="20,278,560,318" style="transparent" lock_text="true" font="Times" text_size="20"><text>Times: Hamburgefonstiv 0123 é Ω Ж ☃ 漢</text></field>
+    <button id="q6" name="q6" label="Times" rect="580,280,800,314" style="roundrect" font="TIMES" text_style="bold" text_size="16"/>
+    <field id="k7" name="k7" rect="20,322,560,362" style="transparent" lock_text="true" font="Helvetica" text_size="20"><text>Helvetica: Hamburgefonstiv 0123 é Ω Ж ☃ 漢</text></field>
+    <button id="q7" name="q7" label="Helvetica" rect="580,324,800,358" style="roundrect" font="HELVETICA" text_style="italic" text_size="16"/>
+    <field id="k8" name="k8" rect="20,366,560,406" style="transparent" lock_text="true" font="Courier" text_size="20"><text>Courier: Hamburgefonstiv 0123 é Ω Ж ☃ 漢</text></field>
+    <button id="q8" name="q8" label="Courier" rect="580,368,800,402" style="roundrect" font="COURIER" text_style="bold" text_size="16"/>
+    <field id="k9" name="k9" rect="20,410,560,450" style="transparent" lock_text="true" font="Monaco" text_size="20"><text>Monaco: Hamburgefonstiv 0123 é Ω Ж ☃ 漢</text></field>
+    <button id="q9" name="q9" label="Monaco" rect="580,412,800,446" style="roundrect" font="MONACO" text_style="underline" text_size="16"/>
+    <field id="miss" name="miss" rect="20,462,800,586" style="rectangle" lock_text="true" font="Chicago" text_size="18"><text>Missing characters fall back sans → mono → serif, then to a box:
+┌─┬─┐ ░▒▓ ∑ ∮ ≈ ♠ ♥ ✓ ★ ⌘ ⏎ ﬁ œ Ł Ж Ω — — 漢字 😀 &#xE000; end</text></field>
+  </card>
+</stack>

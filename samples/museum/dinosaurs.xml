@@ -1,0 +1,68 @@
+<stack format="1" name="Dinosaurs" width="600" height="380" fill="#dfeadb">
+  <script><![CDATA[
+    class Dino:
+        kind = "dinosaur"
+
+        def __init__(self, name: str, length: float, eats: str):
+            self.name = name
+            self.length = length
+            self.eats = eats
+            self.seen = 0
+
+        def __repr__(self):
+            return f"{self.name} ({self.length:.1f} m, {self.eats})"
+
+        def __lt__(self, other):
+            return self.length < other.length
+
+    class Giant(Exception):
+        pass
+
+    dinos = [Dino("Triceratops", 9.0, "plants"), Dino("Velociraptor", 2.0, "meat"), Dino("Argentinosaurus", 35.0, "plants")]
+    favourite: Dino | None = None
+
+    def mouse_up():
+        print("dinosaurs stack saw", target().name, "from", where_am_i())
+        forward()
+
+    def open_card():
+        global favourite
+        i = this_card().index
+        d = dinos[i]
+        d.seen += 1
+        if favourite is None or favourite < d:
+            favourite = d
+        try:
+            if d.length > 30:
+                raise Giant(d.name)
+            cd_field("info").text = repr(d)
+        except Giant as g:
+            cd_field("info").text = "GIANT! " + str(g)
+        finally:
+            bg_field("seen").text = ", ".join([f"{x.name} x{x.seen}" for x in dinos if x.seen])
+  ]]></script>
+  <background id="b">
+    <field id="seen" name="seen" rect="20,330,580,364" shared="true" lock_text="true" style="transparent"/>
+    <button id="n" name="Next" rect="480,280,580,316"><script><![CDATA[
+def mouse_up():
+    go_next()
+]]></script></button>
+    <button id="o" name="Out" rect="360,280,460,316"><script><![CDATA[
+def mouse_up():
+    go(stack("Lobby").card("hall"))
+]]></script></button>
+  </background>
+  <card id="a" name="tri" background="b"><field id="info" name="info" rect="20,20,580,80" text_size="22" font="serif"/></card>
+  <card id="v" name="velo" background="b"><field id="info2" name="info" rect="20,20,580,80" text_size="22" font="serif"/></card>
+  <card id="g" name="arg" background="b"><field id="info3" name="info" rect="20,20,580,80" text_size="22" font="serif"/>
+    <button id="odd" name="Odd" rect="20,100,140,140"><script><![CDATA[
+count = 0
+def mouse_up():
+    global count
+    count += 1
+    print(10 // (3 - count))
+    mouse_up_again()
+def mouse_up_again():
+    print("again", me.name, target().name)
+]]></script></button></card>
+</stack>

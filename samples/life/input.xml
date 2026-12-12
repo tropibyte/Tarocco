@@ -1,0 +1,26 @@
+<input format="1">
+  <snap name="empty"/>
+  <click x="104" y="130"/><click x="118" y="130"/><click x="132" y="137"/><click x="118" y="130"/>
+  <mouse_down x="200" y="300"/><tick/><mouse_move x="214" y="300"/><tick/><mouse_move x="228" y="310"/><tick/><mouse_move x="900" y="310"/><tick/><mouse_up x="228" y="310"/>
+  <snap name="clicked"/>
+  <click x="660" y="228"/>
+  <click x="660" y="266"/>
+  <snap name="glider"/>
+  <click x="660" y="76"/>
+  <click x="660" y="114"/>
+  <key name="up"/><key name="up"/><key name="up"/><key name="up"/><key name="up"/><key name="left"/><key name="left"/><key name="left"/>
+  <type> s</type>
+  <click x="660" y="342"/>
+  <snap name="pulsar"/>
+  <click x="660" y="228"/>
+  <key name="down"/><key name="down"/><key name="right"/>
+  <click x="660" y="380"/>
+  <click x="660" y="152"/>
+  <tick n="180"/>
+  <click x="660" y="152"/>
+  <snap name="gun"/>
+  <click x="660" y="190"/>
+  <click x="660" y="114"/>
+  <click x="660" y="114"/>
+  <snap name="random"/>
+</input>

@@ -1,0 +1,44 @@
+<stack format="1" name="Tour" width="700" height="420" theme="light">
+  <script src="show.py"/>
+  <background id="b" name="page">
+    <script>
+def trail(where: list[str]):
+    where.append("background")
+    forward()
+    </script>
+    <field id="title" name="title" shared="true" rect="16,10,400,48" style="transparent" lock_text="true" text_size="26" text_style="bold"/>
+    <field id="count" name="count" shared="true" rect="500,16,684,40" style="transparent" lock_text="true" align="right" color="#8a93a6" text_size="14"/>
+    <field id="out" name="output" rect="16,56,684,360" style="scrolling" lock_text="true" font="mono" text_size="13"/>
+    <button id="run" name="run" label="Run" rect="16,372,116,404" style="default"/>
+    <button id="next" name="next" label="Next topic" rect="584,372,684,404" style="roundrect"/>
+  </background>
+  <card id="c0" name="Numbers" background="b">
+    <script src="numbers.py"/>
+  </card>
+  <card id="c1" name="Text" background="b">
+    <script src="text.py"/>
+  </card>
+  <card id="c2" name="Collections" background="b">
+    <script src="collections.py"/>
+  </card>
+  <card id="c3" name="Classes" background="b">
+    <script src="classes.py"/>
+  </card>
+  <card id="c4" name="Errors" background="b">
+    <script src="errors.py"/>
+  </card>
+  <card id="c5" name="Objects" background="b">
+    <script src="objects.py"/>
+    <button id="star" name="star" label="A button" rect="220,372,340,404" style="roundrect"/>
+  </card>
+  <card id="c6" name="Messages" background="b">
+    <script src="messages.py"/>
+    <button id="inner" name="inner" label="Inner" rect="220,372,340,404" style="link"><script>
+def trail(where: list[str]):
+    where.append("button")
+    forward()
+def mouse_up():
+    trail(["click"])
+    </script></button>
+  </card>
+</stack>

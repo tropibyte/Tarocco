@@ -1,0 +1,49 @@
+@0 start
+= 053f32077cccc65fb19624194e0c9763
+@1 snap start
+# snap start 480x300 908bdada35c8360b
+= 053f32077cccc65fb19624194e0c9763
+@2 click 60,140
+= 1dd72a69104fe94d56c25f21a20198ee
+@3 click 180,140
+= 7eb79c3d182ec0f5b4310bec5d632eb9
+@4 click 60,140
+= 072eee7915cad2b5d286413a8657e5a7
+@5 snap after_add
+# snap after_add 480x300 399d1b2251757a36
+= 072eee7915cad2b5d286413a8657e5a7
+@6 mouse_move 400,260
+= 38baffcda0984b6971965bc4bd0698c0
+@7 snap hover
+# snap hover 480x300 0ceb4abea135046c
+= 38baffcda0984b6971965bc4bd0698c0
+@8 mouse_down 400,260
+= ef7148caa8cd657c2d39f5ae69229dad
+@9 snap pressed
+# snap pressed 480x300 8c6b2978bb6a6b21
+= ef7148caa8cd657c2d39f5ae69229dad
+@10 mouse_up 400,260
+= caecab439f4b3e24d70423322a40a902
+@11 snap second
+# snap second 480x300 ef7a1db16f8d37f5
+= caecab439f4b3e24d70423322a40a902
+@12 click 200,150
+= 27c5a961c43ea4887a37a892e525e363
+@13 key end
+= f13ced8a4dca0f60deba2b4f98d9791e
+@14 type
+= 201acdb837b409e7d639f1cf5c6ce2e2
+@15 key left
+= 9650eb663f1b870a15c192cc77db39b7
+@16 key left
+= 1064fb3261b567e57aa11ff8d52b960d
+@17 snap typed
+# snap typed 480x300 8f6c8f9c74b2b58a
+= 1064fb3261b567e57aa11ff8d52b960d
+@18 click 400,260
+= 6713b2e8073346309b1c3134b6239a8c
+@19 snap back
+# snap back 480x300 7f0cfc2b7110caa2
+= 6713b2e8073346309b1c3134b6239a8c
+@20 key left
+= 2175e0d8a68c795b68b44ccfb0f011c3

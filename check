@@ -1,0 +1,26 @@
+#!/bin/bash
+# The one entry point: builds everything and runs every suite.
+#   ./check            everything (about 45 minutes)
+#   ./check report     the success report again, build/release/report.html
+#   ./check quick      fast subset, about three minutes
+#   ./check SUITE...   named suites, e.g. ./check path golden
+#   ./check soak N     random programs and stacks for N minutes (./check soak 50000x: that many)
+#   ./check bless X    accept the current frames of golden X (then look at them!)
+#   ./check list       names of the suites
+set -u; cd "$(dirname "$0")"; SESSION=9; export ASAN_OPTIONS=detect_leaks=0
+build() { cmake -S . -B build/release -G Ninja -DTARO_MODE=release > build/cmake.log 2>&1 && ninja -C build/release > build/ninja.log 2>&1 || { grep -E "error|FAILED|warning" build/ninja.log build/cmake.log | head -20; echo "BUILD FAILED"; exit 1; }; }
+mkdir -p build; build; grep -q '^TARO_NDK:PATH=.' build/release/CMakeCache.txt || SESSION=8      # without an Android NDK everything else is still checked
+case "${1:-all}" in
+  list) python3 -c "import sys; sys.path.insert(0, 'tests'); import run; print(' '.join(run.SUITES))";;
+  bless) python3 tests/run.py --bless "$2";;
+  soak) case "${2:-5}" in *x) python3 tests/run.py --suites soak --count "${2%x}";; *) python3 tests/run.py --suites soak --soak "${2:-5}";; esac;;
+  quick) python3 tests/run.py --quick --suites unit,xmlconf,parseconf,reject,infer,pyconf,num,path,taro,samples,reserved,encode,audit,determinism,cli,deps,golden,purity,trace,random,differ,corpus,replay,life$([ $SESSION = 9 ] && echo ,armlang) && echo "QUICK CHECK PASSED" || { echo "QUICK CHECK FAILED"; exit 1; };;
+  all)
+    rm -rf build/release/results; ok=0
+    python3 tests/run.py || ok=1
+    python3 tests/run.py --suites builds,fuzz,forge,shrink,coverage,faults || ok=1
+    python3 tests/run.py --suites report || ok=1
+    build/release/tarotrace spec/features.xml $SESSION build/release/results/*.txt || ok=1
+    [ $ok = 0 ] && echo "ALL CHECKS PASSED, see build/release/report.html" || { echo "CHECK FAILED"; exit 1; };;
+  *) python3 tests/run.py --suites "$(IFS=,; echo "$*")";;
+esac

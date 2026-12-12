@@ -1,0 +1,106 @@
+#include "tarotest.h"
+#include "app/app.h"
+#include "render/render.h"
+#include "stack/stack.h"
+using namespace taro;
+static const char* kStack = R"(<stack format="1" name="S" width="300" height="200">
+<background id="b1" name="B"><field id="bf" name="note" rect="0,0,100,40"/><field id="sf" name="shared" rect="0,50,100,90" shared="true"><text>all</text></field><button id="bb" name="Go" rect="200,0,260,30"/></background>
+<background id="b2" name="C"/>
+<card id="c1" name="one" background="b1"><fieldtext field="bf">first</fieldtext><button id="cb" name="Top" rect="10,10,60,60"/><field id="cf" name="own" rect="100,100,200,160"><text>mine</text></field></card>
+<card id="c2" name="two" background="b1"/><card id="c3" name="three" background="b2"/></stack>)";
+struct Fx { Project p; Diags d; World& w; Fx(const char* s = kStack) : w(p.world) { write_file("/tmp/tarotest_stack.xml", s); project_load("/tmp/tarotest_stack.xml", &p, d); if (!d.ok()) tarotest::fail(__FILE__, __LINE__, d.text()); w.cur = w.objs[w.start].cards[0]; } i64 h(const char* path) { u32 i = w.by_path(path); if (i == NONE) tarotest::fail(__FILE__, __LINE__, path); return World::handle(i); } };
+TEST(properties_get_and_set, "WORLD-PROP") {
+  Fx f; World& w = f.w; i64 b = f.h("S/cb"), t = f.h("S/cf"), st = f.h("S"), v; string s;
+  CHECK(w.get_str(b, P_NAME, &s)); EQ(s, string("Top")); CHECK(w.get_str(b, P_LABEL, &s)); EQ(s, string("Top")); CHECK(w.get_str(b, P_KIND, &s)); EQ(s, string("button")); CHECK(w.get_str(b, P_ID, &s)); EQ(s, string("cb"));
+  CHECK(w.get_int(b, P_WIDTH, &v)); EQ(v, (i64)50); CHECK(w.set_int(b, P_LEFT, 20)); CHECK(w.get_int(b, P_LEFT, &v)); EQ(v, (i64)20); CHECK(w.get_int(b, P_WIDTH, &v)); EQ(v, (i64)50); CHECK(w.set_int(b, P_TOP, -5)); CHECK(w.set_int(b, P_HEIGHT, 7)); i64 r[4]; CHECK(w.get_rect(b, r)); EQ(r[0], (i64)20); EQ(r[1], (i64)-5); EQ(r[2], (i64)70); EQ(r[3], (i64)2);
+  i64 bad[4] = {5, 5, 4, 9}; CHECK(!w.set_rect(b, bad)); CHECK(!w.set_int(b, P_WIDTH, -1)); CHECK(!w.set_int(b, P_LEFT, 99999));
+  for (int p = 0; p < P_COUNT; p++) { string q; i64 i; if (prop_on(p, K_BUTTON)) { if (kProps[p].type == 'S') CHECK(w.get_str(b, p, &q)); else if (kProps[p].type != 'R') CHECK(w.get_int(b, p, &i)); } else { CHECK(!w.get_str(b, p, &q)); CHECK(!w.get_int(b, p, &i)); } }
+  for (const char* c : {"#123", "#a1b2c3", "#a1b2c380", "red", "auto", "none"}) CHECK(w.set_str(b, P_FILL, c)); for (const char* c : {"", "#12", "#gggggg", "redd", "123456"}) CHECK(!w.set_str(b, P_FILL, c));
+  CHECK(w.set_str(b, P_FILL, "#f00")); CHECK(w.get_str(b, P_FILL, &s)); EQ(s, string("#ff0000")); CHECK(!w.set_str(b, P_STYLE, "scrolling")); CHECK(w.set_str(t, P_STYLE, "scrolling")); CHECK(!w.set_str(t, P_STYLE, "checkbox")); CHECK(w.set_str(b, P_TEXT_STYLE, "bold underline")); CHECK(w.get_str(b, P_TEXT_STYLE, &s)); EQ(s, string("bold underline")); CHECK(!w.set_str(b, P_TEXT_STYLE, "bold bold")); CHECK(!w.set_str(b, P_TEXT_STYLE, "bold ")); CHECK(w.set_str(b, P_FONT, "mono")); CHECK(!w.set_str(b, P_FONT, "comic")); CHECK(w.set_str(b, P_ALIGN, "right")); CHECK(!w.set_str(b, P_ALIGN, "top"));
+  CHECK(w.set_int(b, P_TEXT_SIZE, 40)); CHECK(!w.set_int(b, P_TEXT_SIZE, 3)); CHECK(!w.set_int(b, P_TEXT_SIZE, 201)); CHECK(w.set_int(st, P_WIDTH, 640)); CHECK(!w.set_int(st, P_WIDTH, 0)); CHECK(w.set_str(st, P_THEME, "dark")); CHECK(!w.set_str(st, P_THEME, "neon")); CHECK(w.get_int(st, P_CARD_COUNT, &v)); EQ(v, (i64)3); CHECK(w.get_int(f.h("S/c2"), P_INDEX, &v)); EQ(v, (i64)1); CHECK(w.get_int(t, P_INDEX, &v)); EQ(v, (i64)1);
+  CHECK(!w.get_str(0, P_NAME, &s)); EQ(w.err, string("no such object"));
+}
+TEST(background_text_per_card, "WORLD-TEXT") {
+  Fx f; World& w = f.w; i64 n = f.h("S/bf"), sh = f.h("S/sf"); string s; CHECK(w.get_str(n, P_TEXT, &s)); EQ(s, string("first")); w.cur = w.by_path("S/c2"); CHECK(w.get_str(n, P_TEXT, &s)); EQ(s, string("")); CHECK(w.set_str(n, P_TEXT, "second")); CHECK(w.get_str(World::handle(w.by_path("S/bf"), w.by_path("S/c1")), P_TEXT, &s)); EQ(s, string("first")); CHECK(w.get_str(sh, P_TEXT, &s)); EQ(s, string("all")); w.cur = w.by_path("S/c3"); CHECK(!w.get_str(n, P_TEXT, &s)); CHECK(w.get_str(sh, P_TEXT, &s));
+  i64 c = w.find_part_on(f.h("S/c1"), K_FIELD, "note"); CHECK(c != 0); CHECK(w.get_str(c, P_TEXT, &s)); EQ(s, string("first"));
+}
+TEST(lookup_by_name, "WORLD-LOOKUP") { Fx f; World& w = f.w; CHECK(w.find_part('c', K_BUTTON, "Top")); CHECK(!w.find_part('g', K_BUTTON, "Top")); CHECK(w.find_part('*', K_BUTTON, "Go")); CHECK(!w.find_part('c', K_BUTTON, "Go")); CHECK(w.find_part('g', K_FIELD, "note")); CHECK(!w.find_part('*', K_FIELD, "nope")); CHECK(w.find_card(w.start, "two")); CHECK(!w.find_card(w.start, "zzz")); CHECK(w.card_at(w.start, 2)); CHECK(!w.card_at(w.start, 3)); CHECK(!w.card_at(w.start, -1)); CHECK(w.find_background(w.start, "C")); CHECK(w.find_stack("S")); CHECK(!w.find_stack("T")); EQ(w.path(w.by_path("S/cb")), string("S/cb")); EQ(w.describe(w.by_path("S/cb")), string("button \"Top\" (S/cb)")); }
+static string nav_log(World& w, Nav n) { u32 t; const char* m; string o; while (w.nav_next(&n, &t, &m)) o += string(m) + ":" + w.objs[t].id + " "; return o; }
+TEST(navigation_messages, "WORLD-NAV") {
+  Fx f; World& w = f.w; Nav n; CHECK(w.nav_begin(&n, f.h("S/c2"))); EQ(nav_log(w, n), string("close_card:c1 open_card:c2 ")); CHECK(w.nav_begin(&n, f.h("S/c3"))); EQ(nav_log(w, n), string("close_card:c2 close_background:c2 open_background:c3 open_card:c3 ")); CHECK(w.nav_begin(&n, f.h("S/c3"))); EQ(nav_log(w, n), string("")); CHECK(w.nav_begin_rel(&n, 0)); EQ(nav_log(w, n), string("close_card:c3 close_background:c3 open_background:c1 open_card:c1 ")); CHECK(w.nav_begin_back(&n)); EQ(nav_log(w, n), string("close_card:c1 close_background:c1 open_background:c3 open_card:c3 "));
+  CHECK(w.nav_begin_rel(&n, 2)); nav_log(w, n); EQ(w.path(w.cur), string("S/c1")); CHECK(w.nav_begin_rel(&n, 3)); nav_log(w, n); EQ(w.path(w.cur), string("S/c3")); CHECK(w.nav_begin_rel(&n, 1)); nav_log(w, n); EQ(w.path(w.cur), string("S/c2")); CHECK(!w.nav_begin(&n, f.h("S/cb"))); CHECK(w.nav_begin(&n, f.h("S/b2"))); nav_log(w, n); EQ(w.path(w.cur), string("S/c3"));
+  Nav st{NONE, w.by_path("S/c1"), ++w.nav_serial, 0, false, false}; EQ(nav_log(w, st), string("open_stack:c1 open_background:c1 open_card:c1 "));
+  // a handler that navigates elsewhere abandons the rest
+  w.cur = w.by_path("S/c1"); CHECK(w.nav_begin(&n, f.h("S/c3"))); u32 t; const char* m; CHECK(w.nav_next(&n, &t, &m)); Nav other; CHECK(w.nav_begin(&other, f.h("S/c2"))); nav_log(w, other); CHECK(!w.nav_next(&n, &t, &m)); EQ(w.path(w.cur), string("S/c2"));
+  // leaving a focused field
+  w.cur = w.by_path("S/c1"); w.focus = w.by_path("S/cf"); w.focus_text = "mine"; CHECK(w.nav_begin(&n, f.h("S/c2"))); EQ(nav_log(w, n), string("exit_field:cf close_card:c1 open_card:c2 ")); w.cur = w.by_path("S/c1"); w.focus = w.by_path("S/cf"); w.focus_text = "other"; CHECK(w.nav_begin(&n, f.h("S/c2"))); EQ(nav_log(w, n), string("close_field:cf close_card:c1 open_card:c2 "));
+}
+TEST(cards_create_delete_find, "WORLD-CARD WORLD-FIND") {
+  Fx f; World& w = f.w; i64 h = w.new_card(); CHECK(h != 0); i64 v; CHECK(w.get_int(h, P_INDEX, &v)); EQ(v, (i64)1); string s; CHECK(w.get_str(h, P_ID, &s)); EQ(s, string("n1")); CHECK(w.delete_check(h)); w.delete_done(World::h_idx(h)); CHECK(!w.get_int(h, P_INDEX, &v)); CHECK(w.err.find("deleted") != string::npos); CHECK(w.new_card() != h); 
+  EQ(w.find_text("FIRST"), f.h("S/c1")); EQ(w.find_text("mine"), f.h("S/c1")); EQ(w.find_text("zebra"), (i64)0); w.cur = w.by_path("S/c2"); EQ(w.find_text("first"), f.h("S/c1")); CHECK(w.find_text("all") != 0);
+  Fx g(R"(<stack format="1" name="T"><background id="b"/><card id="c" background="b"/></stack>)"); CHECK(!g.w.delete_check(World::handle(g.w.by_path("T/c"))));
+}
+TEST(dump_changes_with_every_property, "WORLD-DUMP") {
+  Fx f; World& w = f.w; std::vector<string> seen{w.dump({})}; auto changed = [&](const char* what) { string d = w.dump({}); for (auto& s : seen) if (s == d) tarotest::fail(__FILE__, __LINE__, string("dump unchanged after ") + what); seen.push_back(d); };
+  for (const char* path : {"S", "S/b1", "S/c1", "S/cb", "S/cf", "S/bf"}) { i64 h = f.h(path); Kind k = w.objs[World::h_idx(h)].kind;
+    for (int p = 0; p < P_COUNT; p++) if (prop_on(p, k) && kProps[p].writable) {
+      bool ok;
+      if (kProps[p].type == 'R') { i64 r[4] = {1, 2, 33, 44}; ok = w.set_rect(h, r); }
+      else if (kProps[p].type == 'S') { const char* v = p == P_STYLE ? (k == K_BUTTON ? "link" : "opaque") : p == P_FONT ? "serif" : p == P_ALIGN ? "right" : p == P_THEME ? "dark" : p == P_TEXT_STYLE ? "italic" : p == P_FILL || p == P_COLOR || p == P_BORDER ? "#010203" : "zz"; ok = w.set_str(h, p, v); }
+      else { i64 o; w.get_int(h, p, &o); ok = w.set_int(h, p, kProps[p].type == 'B' ? !o : o + 13); }
+      if (!ok) tarotest::fail(__FILE__, __LINE__, string(kProps[p].name) + ": " + w.err);
+      changed(kProps[p].name);
+    } }
+  w.clock++; changed("clock"); w.rng.next(); changed("random"); w.mx = 5; changed("mouse"); w.pressed = 3; changed("pressed"); w.hover = 4; changed("hover"); w.focus = w.by_path("S/cf"); changed("focus"); w.sel_a = 1; changed("sel_a"); w.sel_b = 2; changed("sel_b"); w.focus_text = "q"; changed("focus_text"); w.history.push_back(w.cur); changed("history"); w.cur = w.by_path("S/c2"); changed("card"); w.new_card(); changed("new card"); CHECK(w.dump({{"S", "x", "1"}}) != w.dump({{"S", "x", "2"}}));
+}
+TEST(blob_roundtrip, "WORLD-BLOB") { Fx f; string b = f.w.save_blob(); World w2; CHECK(w2.load_blob(b)); w2.cur = f.w.cur; EQ(w2.dump({}), f.w.dump({})); EQ(w2.save_blob(), b); for (size_t n = 0; n < b.size(); n += 3) { World w3; CHECK(!w3.load_blob(string_view(b).substr(0, n))); } World w4; CHECK(!w4.load_blob(b + "x")); }
+TEST(hit_testing_grid, "WORLD-HIT") {
+  Fx f; World& w = f.w; u32 bf = w.by_path("S/bf"), cb = w.by_path("S/cb"), cf = w.by_path("S/cf"), bb = w.by_path("S/bb"), sf = w.by_path("S/sf");
+  for (int y = -5; y < 205; y++) for (int x = -5; x < 305; x++) { auto in = [&](u32 i) { return w.objs[i].rect.has(x, y); }; u32 want = in(cf) ? cf : in(cb) ? cb : in(bb) ? bb : in(sf) ? sf : in(bf) ? bf : w.cur; if (w.hit(x, y) != want) { tarotest::fail(__FILE__, __LINE__, std::to_string(x) + "," + std::to_string(y)); return; } }
+  w.objs[cb].visible = false; EQ(w.hit(15, 15), bf);
+}
+TEST(editing_keys, "WORLD-EDIT") {
+  Fx f; World& w = f.w; u32 cf = w.by_path("S/cf"); w.focus = cf; w.sel_a = w.sel_b = 4; string& t = w.objs[cf].text; auto k = [&](const char* key, bool sh = false) { w.edit_key(key, "", sh); }; auto ins = [&](const char* s) { w.edit_key("text", s, false); };
+  ins("X"); EQ(t, string("mineX")); k("backspace"); EQ(t, string("mine")); k("home"); EQ(w.sel_b, (i64)0); k("delete"); EQ(t, string("ine")); k("right"); k("right", true); EQ(w.sel_a, (i64)1); EQ(w.sel_b, (i64)2); ins("\xC3\xA9"); EQ(t, string("i\xC3\xA9" "e")); EQ(w.sel_b, (i64)3); k("left"); EQ(w.sel_b, (i64)1); k("backspace"); EQ(t, string("\xC3\xA9" "e")); k("left"); k("backspace"); EQ(t, string("\xC3\xA9" "e")); k("end"); k("delete"); EQ(t, string("\xC3\xA9" "e")); k("select_all"); ins("a\nbb\nc"); k("up"); EQ(w.sel_b, (i64)3); k("up"); EQ(w.sel_b, (i64)1); k("up"); EQ(w.sel_b, (i64)0); k("down"); EQ(w.sel_b, (i64)2); k("end"); EQ(w.sel_b, (i64)4); k("down"); k("down"); EQ(w.sel_b, (i64)6); k("home"); EQ(w.sel_b, (i64)5); k("left", true); k("left", true); k("delete"); EQ(t, string("a\nbc")); k("escape"); EQ(t, string("a\nbc")); k("select_all"); ins("x\xC3\xA9\xF0\x9F\x98\x80"); k("backspace"); EQ(t, string("x\xC3\xA9")); k("backspace"); EQ(t, string("x")); k("backspace"); EQ(t, string("")); k("backspace"); EQ(t, string("")); ins("\xC3\xA9z"); k("home"); k("delete"); EQ(t, string("z"));
+  string big; for (int i = 0; i < 30; i++) big += "line\n"; k("select_all"); ins(big.c_str()); CHECK(w.objs[cf].scroll > 0); CHECK(w.objs[cf].scroll <= w.max_scroll(cf)); w.sel_a = w.sel_b = 0; w.show_caret(); EQ(w.objs[cf].scroll, (i64)0);
+}
+TEST(caret_follows_clicks, "WORLD-EDIT TEXT-HIT") { Fx f; World& w = f.w; u32 cf = w.by_path("S/cf"); w.objs[cf].text = "alpha beta gamma delta epsilon"; w.focus = cf; Layout l = w.field_layout(cf); Rect r = w.text_rect(cf); for (size_t k = 0; k < l.lines.size(); k++) for (size_t i = l.lines[k].start; i < l.lines[k].end; i++) { int x = layout_x26(l, w.objs[cf].text, w.objs[cf].font, (int)k, i) / 64; w.place_caret(cf, r.l + x + 1, r.t + (int)k * l.line_h + 2, false); EQ(w.sel_b, (i64)i); } }
+TEST(input_format, "INPUT-FORMAT") {
+  vector<InputEvent> ev; Diags d; CHECK(input_parse("<input format='1'><click x='1' y='-2'/><key name='a' shift='true'/><type>h\\u{9}i</type><tick/><tick n='5'/><reply>ok</reply><send target='S' message='m'><arg type='int'>5</arg><arg type='float'>1.5</arg><arg type='bool'>true</arg><arg type='str'>s</arg></send><snap name='a-1'/><wheel x='1' y='2' n='-3'/><key name='return'/></input>", "i", &ev, d)); EQ(d.text(), string("")); EQ(ev.size(), (size_t)10); EQ(ev[0].y, (i64)-2); CHECK(ev[1].shift); EQ(ev[2].text, string("h\ti")); EQ(ev[4].n, (i64)5); EQ(ev[6].args.size(), (size_t)4); EQ(ev[8].n, (i64)-3);
+  struct { const char* s; const char* c; } bad[] = {{"<x/>", "I001"}, {"<input/>", "I002"}, {"<input format='2'/>", "I002"}, {"<input format='1'><jump/></input>", "I003"}, {"<input format='1'><click x='1' y='2' z='3'/></input>", "I004"}, {"<input format='1'><click x='a' y='2'/></input>", "I005"}, {"<input format='1'><tick n='0'/></input>", "I005"}, {"<input format='1'><key name='a' shift='yes'/></input>", "I006"}, {"<input format='1'><click x='1'/></input>", "I007"}, {"<input format='1'><key name='foo'/></input>", "I008"}, {"<input format='1'><snap name='../x'/></input>", "I009"}, {"<input format='1'><type>\\q</type></input>", "I010"}, {"<input format='1'><tick>x</tick></input>", "I011"}, {"<input format='1'>x</input>", "I011"}, {"<input format='1'><send target='a' message='b'><arg type='int'>x</arg></send></input>", "I012"}, {"<input format='1'><send target='a' message='b'><arg type='list'>x</arg></send></input>", "I012"}, {"<input format='1'><tick><arg/></tick></input>", "I003"}};
+  for (auto& b : bad) { vector<InputEvent> e; Diags q; input_parse(b.s, "i", &e, q); CHECK(!q.ok()); if (!q.ok()) EQ(q.list[0].code, string(b.c)); }
+}
+struct LogEngine : Engine {      // records messages; a set of (object,message) pairs are handled, others reach the engine
+  World* w; string log; std::vector<string> handled; std::function<void(const string&)> hook;
+  bool start() override { log += "start "; return true; } void begin_event() override {} vector<VarOut> vars() override { return {}; } bool restore(const vector<VarOut>&, string*) override { return true; } string program_hash() override { return "h"; }
+  Sent send(u32 t, const string& m, const vector<InputArg>& a) override { string s = m + ":" + w->objs[t].id; for (auto& x : a) s += "(" + x.s + ")"; log += s + " "; if (hook) hook(s); Sent r; r.engine = true; for (auto& h : handled) if (h == s) r.engine = false; for (auto& h : handled) if (h == "!" + s) r.error = true; return r; }
+};
+static string run(Fx& f, LogEngine& e, const string& body) { e.w = &f.w; vector<InputEvent> ev; Diags d; input_parse("<input format='1'>" + body + "</input>", "i", &ev, d); if (!d.ok()) tarotest::fail(__FILE__, __LINE__, d.text()); int fails = 0; AppOptions o; e.log.clear(); f.w.trace_buf.clear(); run_events(f.w, e, ev, o, &fails); size_t i = e.log.find("open_card:c1 "); return i == string::npos ? e.log : e.log.substr(i + 13); }
+TEST(loop_startup, "LOOP-START") { Fx f; LogEngine e; run(f, e, ""); EQ(e.log, string("start open_stack:c1 open_background:c1 open_card:c1 ")); CHECK(f.w.trace_buf.find("@0 start\n= ") == 0); }
+TEST(loop_mouse, "LOOP-MOUSE") {
+  { Fx f; LogEngine e; EQ(run(f, e, "<click x='20' y='20'/>"), string("mouse_enter:cb mouse_down:cb mouse_up:cb ")); }
+  { Fx f; LogEngine e; EQ(run(f, e, "<mouse_down x='20' y='20'/><mouse_up x='290' y='190'/>"), string("mouse_enter:cb mouse_down:cb mouse_leave:cb ")); }
+  { Fx f; LogEngine e; EQ(run(f, e, "<click x='290' y='190'/>"), string("mouse_down:c1 mouse_up:c1 ")); }
+  { Fx f; LogEngine e; EQ(run(f, e, "<mouse_move x='20' y='20'/><mouse_move x='21' y='20'/><mouse_move x='210' y='10'/><mouse_move x='290' y='190'/>"), string("mouse_enter:cb mouse_within:cb mouse_within:cb mouse_leave:cb mouse_enter:bb mouse_within:bb mouse_leave:bb ")); }
+  { Fx f; f.w.objs[f.w.by_path("S/cb")].enabled = false; LogEngine e; EQ(run(f, e, "<click x='20' y='20'/>"), string("mouse_enter:cb ")); }
+  { Fx f; f.w.objs[f.w.by_path("S/cf")].lock_text = true; LogEngine e; EQ(run(f, e, "<click x='150' y='130'/>"), string("mouse_enter:cf mouse_down:cf mouse_up:cf ")); CHECK(f.w.focus == NONE); }
+  { Fx f; LogEngine e; EQ(run(f, e, "<click x='150' y='130'/><click x='151' y='130'/><click x='290' y='190'/>"), string("mouse_enter:cf open_field:cf mouse_leave:cf exit_field:cf mouse_down:c1 mouse_up:c1 ")); }
+  { Fx f; LogEngine e; e.handled = {"!mouse_down:cb"}; EQ(run(f, e, "<click x='20' y='20'/>"), string("mouse_enter:cb mouse_down:cb ")); }
+}
+TEST(loop_checkbox_and_radio, "LOOP-MOUSE") { Fx f(R"(<stack format="1" name="S"><background id="b"/><card id="c1" background="b"><button id="k" rect="0,0,20,20" style="checkbox"/><button id="r1" rect="0,20,20,40" style="radio" family="1" hilite="true"/><button id="r2" rect="0,40,20,60" style="radio" family="1"/><button id="r3" rect="0,60,20,80" style="radio"/><button id="n" rect="0,80,20,100" style="checkbox" auto_hilite="false"/></card></stack>)"); LogEngine e; run(f, e, "<click x='5' y='5'/><click x='5' y='45'/><click x='5' y='65'/><click x='5' y='85'/>"); auto on = [&](const char* p) { return f.w.objs[f.w.by_path(p)].hilite; }; CHECK(on("S/k")); CHECK(!on("S/r1")); CHECK(on("S/r2")); CHECK(on("S/r3")); CHECK(!on("S/n")); run(f, e, "<click x='5' y='5'/>"); CHECK(!on("S/k")); }
+TEST(loop_keys, "LOOP-KEY") {
+  { Fx f; LogEngine e; EQ(run(f, e, "<click x='150' y='110'/><type>a\n</type>"), string("mouse_enter:cf open_field:cf key_down:cf(a) return_key:cf ")); CHECK(f.w.objs[f.w.by_path("S/cf")].text.find("a\n") != string::npos); }
+  { Fx f; LogEngine e; e.handled = {"key_down:cf(a)"}; run(f, e, "<click x='150' y='110'/><type>ab</type>"); CHECK(f.w.objs[f.w.by_path("S/cf")].text.find("a") == string::npos); CHECK(f.w.objs[f.w.by_path("S/cf")].text.find("b") != string::npos); }
+  { Fx f; LogEngine e; EQ(run(f, e, "<key name='right'/>"), string("key_down:c1(right) close_card:c1 open_card:c2 ")); }
+  { Fx f; LogEngine e; e.handled = {"key_down:c1(right)"}; EQ(run(f, e, "<key name='right'/><key name='x'/>"), string("key_down:c1(right) key_down:c1(x) ")); }
+  { Fx f; LogEngine e; EQ(run(f, e, "<key name='tab'/><key name='tab'/><type>Z</type><key name='tab' shift='true'/>"), string("tab_key:c1 open_field:bf tab_key:bf exit_field:bf open_field:sf key_down:sf(Z) tab_key:sf close_field:sf open_field:bf ")); EQ(f.w.objs[f.w.by_path("S/sf")].text, string("Z")); }
+}
+TEST(loop_ticks_wheel_send, "LOOP-TICK") {
+  { Fx f; LogEngine e; EQ(run(f, e, "<tick n='2'/><mouse_down x='20' y='20'/><tick/>"), string("idle:c1 idle:c1 mouse_enter:cb mouse_down:cb mouse_still_down:cb idle:c1 ")); EQ(f.w.clock, (i64)3); }
+  { Fx f; LogEngine e; EQ(run(f, e, "<send target='S/b2' message='hello'/>"), string("hello:b2 ")); run(f, e, "<send target='S/none' message='x'/>"); CHECK(f.w.trace_buf.find("! no object S/none") != string::npos); run(f, e, "<reply>x</reply>"); CHECK(f.w.trace_buf.find("? unused reply") != string::npos); }
+  { Fx f; u32 cf = f.w.by_path("S/cf"); string big; for (int i = 0; i < 20; i++) big += "x\n"; f.w.objs[cf].text = big; LogEngine e; run(f, e, "<wheel x='150' y='130' n='40'/>"); EQ(f.w.objs[cf].scroll, (i64)40); run(f, e, "<wheel x='150' y='130' n='99999'/>"); EQ(f.w.objs[cf].scroll, (i64)f.w.max_scroll(cf)); run(f, e, "<wheel x='150' y='130' n='-99999'/>"); EQ(f.w.objs[cf].scroll, (i64)0); }
+}
+TEST(loop_hash_per_event, "LOOP-HASH") { Fx f; LogEngine e; run(f, e, "<mouse_move x='1' y='190'/><mouse_move x='1' y='190'/><mouse_move x='2' y='190'/>"); vector<string> h; size_t i = 0; while ((i = f.w.trace_buf.find("\n= ", i)) != string::npos) { h.push_back(f.w.trace_buf.substr(i + 3, 32)); i++; } EQ(h.size(), (size_t)4); CHECK(h[1] == h[2]); CHECK(h[2] != h[3]); CHECK(h[0] != h[1]); }
+TEST(error_line_format, "LOOP-ERR") { EQ(error_lines("ValueError", "bad\nthing", "dir/a.xml", 7, "f"), string("! ValueError: bad\\u{a}thing\n!   at a.xml:7 in f")); EQ(error_lines("E", "", "a", 1, "g"), string("! E\n!   at a:1 in g")); }
+TEST(print_escapes, "LOOP-ERR") { World w; w.print("a\nb\x01"); EQ(w.trace_buf, string("> a\\u{a}b\\u{1}\n")); EQ(w.out_buf, string("a\nb\x01\n")); }
+TEST(dialog_replies, "TARO-DIALOG") { Fx f; vector<InputEvent> ev(2); ev[0].kind = "reply"; ev[0].text = "yes"; ev[1].kind = "tick"; f.w.input = &ev; f.w.input_pos = 0; EQ(f.w.next_reply("ask", "q", {}, "d"), string("yes")); EQ(f.w.next_reply("ask", "q", {}, "d"), string("d")); f.w.live_reply = [](const string& k, const string& p, const vector<string>& o, string* r) { *r = k + p + o[0]; return true; }; EQ(f.w.next_reply("answer", "Sure?", {"Yes", "No"}, "d"), string("answerSure?Yes")); EQ(f.w.replies_used.size(), (size_t)2); }

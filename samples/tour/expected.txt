@@ -1,0 +1,146 @@
+@0 start
+= 0efaf06406dd4b1edabefd57de4c6494
+@1 click 60,388
+> integers: 92 -4 3 -4 3 92 3.5
+> floats: 2.25 1e+20 1e+16 0.30000000000000004 2.67 2 0.3333 12,345.7 25.6%
+> special: inf -inf True False -1.0 2.0 -2
+> maths: 360.0 10.0 1.5 1.414214 1.4142135623730951 0.841470985
+> formats: ff 11111111 00000377 +92     92| 92    |   92  | 1_234_567 3e-07    65
+> no silent wrapping: integer overflow
+= a6e1b73764761ed175b1d8a9110155b7
+@2 snap numbers
+# snap numbers 700x420 210a07911e757006
+= a6e1b73764761ed175b1d8a9110155b7
+@3 click 634,388
+= 507065b44e6b61f0f0dcd38c98473cd0
+@4 click 60,388
+> [The quick brown fox  ] [  The quick brown fox] The Quick Brown Fox tHE QUICK BROWN FOX THE QUICK BROWN FOX
+> 17 12 4 2 The quick br0wn f0x True True
+> [***mid***] [left    ] [   right] 000042 name file
+> True True True True True True Word
+> slices: quick xof nworb kciuq ehT Tqkof fox
+> code points: A=65 é=233 →=8594 😀=128512 ①②③④⑤
+> chunks: a,B,c one/2 to be and
+> a | b | c "it's" a b e r z y-x
+= 8c19b568b1bedd1f7ac59e7f45db4a8f
+@5 snap text
+# snap text 700x420 8a65d3d22271d37b
+= 8c19b568b1bedd1f7ac59e7f45db4a8f
+@6 click 634,388
+= d81933cec940c5ac773ca61cc76c67fd
+@7 click 60,388
+> lists: [1, 3, 5, 8] [99, 5, 3, 1] 7 0 1 [3, 5] [8, 3] [8, 5, 3, 1] [1, 3, 5, 8, 0, 0]
+> nested: [[1, 2, 3], [2, 4, 6], [3, 6, 9]] [2, 2, 4, 6, 6] 20 2 6 False True
+> dicts: {4: ['pear', 'plum', 'kiwi'], 3: ['fig', 'nut']} [4, 3] [['pear', 'plum', 'kiwi'], ['fig', 'nut']] True ['none']
+> {'Grace': 86} {'Ada': 36, 'Alan': 41, 'Grace': 85} 3
+> tuples: (3, 'three') three 2 1 True 3 3 [(0, 'a'), (1, 'b')] [(1, 'x'), (2, 'y')] {}
+= 8d78cdba7adae5f5946f2e847d08f1cd
+@8 snap collections
+# snap collections 700x420 6e14c6c073083cc1
+= 8d78cdba7adae5f5946f2e847d08f1cd
+@9 click 634,388
+= 4c8f756514d4edcd4e0981c26f5348db
+@10 click 60,388
+> [circle(7.07 cm2), box(6.00 cm2), box(4.00 cm2), dot(0.00 cm2)] circle(7.07 cm2) None
+> circle:0 round box:4 box:4 dot:0
+> <7, 10> <-7, -10> True True False 2 7 10 private!!!
+= 9cd65e6893dabc2bc6b62cd39746637e
+@11 snap classes
+# snap classes 700x420 7354504623dab877
+= 9cd65e6893dabc2bc6b62cd39746637e
+@12 click 634,388
+= c9041193a6802e7a8dcb8a21baa352de
+@13 click 60,388
+> attempt 0
+> attempt 1
+> attempt 2
+> attempt 3
+> attempt 4
+> attempt 5
+> attempt 6
+> passing it on
+> attempt 7
+> attempt 8
+> attempt 9
+> attempt 10
+> attempt 11
+> attempt 12
+> 0: LookupError? True list index out of range
+> 1: LookupError? True 'c'
+> 2: arithmetic: integer division or modulo by zero
+> 3: something else
+> 4: refused not today
+> 5: assertion: k is too large
+> 6: too deep
+> 7: none: there is nobody
+> 8: Tarocco: there is no card 'nowhere8' in stack 'Tour'
+> 9: runtime: dictionary changed size during iteration
+> 10: something else
+> 11: name: nobody by that name
+> 12: fine
+= 52f6daf3204a5254757cc73e22ea6142
+@14 snap errors
+# snap errors 700x420 6f8d7fa746d8c91f
+= 52f6daf3204a5254757cc73e22ea6142
+@15 click 634,388
+= 38d5b202b61d6a3d81d3971f4e5fd061
+@16 click 60,388
+> button star star (220, 372, 340, 404) 220 372 120 32 roundrect True True False
+> shadow Chicago #fff0c2 False left mono 13
+> card stack background button field
+> Tour 700x420 Numbers Text light
+> page True Run A button None
+> 'NoneType' object has no attribute 'text'
+> Errors 4 False True
+= 081f33b2ccebbf93382227cd3add920e
+@17 snap objects
+# snap objects 700x420 66c1d4273fb1cd2e
+= 081f33b2ccebbf93382227cd3add920e
+@18 click 280,388
+= 24f0df22d8ee39669d1b07396a71b115
+@19 send Tour/c5 visit
+> Numbers
+> 2026-07-04 12:00:01 90
+= 2d4bb919048a3cbdf0f6a6b7d6d7d864
+@20 click 60,388
+> button star star (220, 372, 340, 404) 220 372 120 32 shadow False True False
+> roundrect Chicago #fff0c2 True left mono 13
+> card stack background button field
+> Tour 700x420 Numbers Text light
+> page True Run A button None
+> 'NoneType' object has no attribute 'text'
+> Errors 4 False True
+= 82e7bd4123bd177c6906fb54064354bd
+@21 snap objects_again
+# snap objects_again 700x420 756bbd9e69f7b24d
+= 82e7bd4123bd177c6906fb54064354bd
+@22 click 634,388
+= dde4453149ae45c16bef7187138cafda
+@23 click 60,388
+> demo > button > card 'Messages', target button > background > stack 'Tour', target button
+> scaled by 2.5: card, target Messages
+> The trail is in the trace: button, card, background, stack.
+> me is 'Messages'
+= 9fb0e17d678f020827e3c987b4768ad5
+@24 snap messages
+# snap messages 700x420 067e1aaad935c466
+= 9fb0e17d678f020827e3c987b4768ad5
+@25 click 280,388
+> click > button > card 'Messages', target button > background > stack 'Tour', target button
+= a494bcb4497df88b12bf1734e8b3ff9c
+@26 send Tour/c6 scaled
+> scaled by 0.5: card, target Messages
+= a494bcb4497df88b12bf1734e8b3ff9c
+@27 tool pencil
+= 6833a5e6a35d145b9d94d70227e14962
+@28 mouse_down 500,385
+= f157e4014440c7ee92e833612b583fc8
+@29 mouse_up 560,390
+= 55b2ed432862fb9d481e62ee67aba91e
+@30 tool browse
+= f6f129e8d6bc61ac0fd7b0c927d0e27e
+@31 save tour
+# save tour
+= f6f129e8d6bc61ac0fd7b0c927d0e27e
+@32 click 634,388
+= 929465b0e78107e3fc10bd578a2076b3

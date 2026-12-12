@@ -1,0 +1,25 @@
+// The one list of words that already mean something in a script: RW(word, kind).
+//   Keyword, Object          may never be the name of anything.
+//   all other kinds          may be reused as in Python for names local to one handler: variables, parameters, loop, comprehension
+//                            and exception variables. The word then means the variable in that whole handler.
+//                            They stay reserved for what other scripts can see: script variables, globals, handlers and classes.
+// Attributes and methods have their own namespace (self.items is fine). Nothing else in the compiler or interpreter keeps a list of these words.
+RW(False, Keyword) RW(None, Keyword) RW(True, Keyword) RW(and, Keyword) RW(as, Keyword) RW(assert, Keyword) RW(async, Keyword) RW(await, Keyword) RW(break, Keyword)
+RW(class, Keyword) RW(continue, Keyword) RW(def, Keyword) RW(del, Keyword) RW(elif, Keyword) RW(else, Keyword) RW(except, Keyword) RW(finally, Keyword) RW(for, Keyword)
+RW(from, Keyword) RW(global, Keyword) RW(if, Keyword) RW(import, Keyword) RW(in, Keyword) RW(is, Keyword) RW(lambda, Keyword) RW(nonlocal, Keyword) RW(not, Keyword)
+RW(or, Keyword) RW(pass, Keyword) RW(raise, Keyword) RW(return, Keyword) RW(try, Keyword) RW(while, Keyword) RW(with, Keyword) RW(yield, Keyword)
+RW(Stack, Object) RW(Background, Object) RW(Card, Object) RW(Button, Object) RW(Field, Object) RW(Object, Object)
+RW(int, Type) RW(float, Type) RW(bool, Type) RW(str, Type) RW(list, Type) RW(dict, Type) RW(tuple, Type) RW(Optional, Type)
+RW(me, Special) RW(target, Special) RW(forward, Special) RW(send, Special) RW(super, Special) RW(math, Special) RW(isinstance, Special)
+RW(print, Function) RW(len, Function) RW(repr, Function) RW(abs, Function) RW(min, Function) RW(max, Function) RW(sum, Function) RW(round, Function) RW(sorted, Function)
+RW(reversed, Function) RW(enumerate, Function) RW(range, Function) RW(zip, Function) RW(any, Function) RW(all, Function) RW(ord, Function) RW(chr, Function) RW(divmod, Function)
+RW(this_card, Function) RW(this_background, Function) RW(this_stack, Function) RW(card, Function) RW(card_at, Function) RW(background, Function) RW(stack, Function)
+RW(cd_field, Function) RW(bg_field, Function) RW(field, Function) RW(cd_button, Function) RW(bg_button, Function) RW(button, Function)
+RW(go, Function) RW(go_next, Function) RW(go_prev, Function) RW(go_first, Function) RW(go_last, Function) RW(go_back, Function) RW(make_card, Function) RW(remove_card, Function)
+RW(find, Function) RW(answer, Function) RW(ask, Function) RW(beep, Function) RW(ticks, Function) RW(wait, Function) RW(random, Function)
+RW(choose, Function) RW(pen, Function) RW(drag, Function) RW(today, Function) RW(clock_time, Function) RW(mouse, Function) RW(mouse_loc, Function) RW(click_loc, Function)
+RW(words, Function) RW(lines, Function) RW(items, Function) RW(set_word, Function) RW(set_line, Function) RW(set_item, Function)
+RW(Exception, Exception) RW(ArithmeticError, Exception) RW(ZeroDivisionError, Exception) RW(OverflowError, Exception) RW(LookupError, Exception) RW(IndexError, Exception)
+RW(KeyError, Exception) RW(ValueError, Exception) RW(TypeError, Exception) RW(RuntimeError, Exception) RW(RecursionError, Exception) RW(NotImplementedError, Exception)
+RW(AttributeError, Exception) RW(NameError, Exception) RW(AssertionError, Exception) RW(TaroError, Exception)
+RW(eval, Forbidden) RW(exec, Forbidden) RW(do, Forbidden)

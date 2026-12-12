@@ -1,0 +1,5 @@
+<project format="1" name="Museum" start="Lobby">
+  <stack src="lobby.xml"/>
+  <stack src="dinosaurs.xml"/>
+  <stack src="home.xml"/>
+</project>

@@ -1,0 +1,19 @@
+<stack format="1" name="Life" width="740" height="450" theme="dark">
+  <script src="life.py"/>
+  <background id="bg" name="board" fill="#101418">
+    <field id="title" name="title" shared="true" rect="20,12,400,52" style="transparent" lock_text="true" text_size="28" text_style="bold"><text>Life</text></field>
+    <field id="note" name="note" rect="20,404,580,430" style="transparent" lock_text="true" shared="true" text_size="14"/>
+    <button id="frame" name="frame" label="" rect="16,56,584,400" style="rectangle" auto_hilite="false" fill="#0a0d10" border="#2c3640"/>
+    <button id="cursor" name="cursor" label="" rect="298,226,314,242" style="transparent" border="#ffb000" border_width="2" radius="3" auto_hilite="false" fill="none"/>
+    <button id="b0" name="step" label="Step" rect="600,60,720,92" style="roundrect" text_size="15"/>
+    <button id="b1" name="ten" label="10 steps" rect="600,98,720,130" style="roundrect" text_size="15"/>
+    <button id="b2" name="run" label="Run" rect="600,136,720,168" style="default" text_size="15"/>
+    <button id="b3" name="random" label="Random" rect="600,174,720,206" style="roundrect" text_size="15"/>
+    <button id="b4" name="clear" label="Clear" rect="600,212,720,244" style="roundrect" text_size="15"/>
+    <button id="b5" name="glider" label="Glider" rect="600,250,720,282" style="roundrect" text_size="15"/>
+    <button id="b6" name="rpent" label="R-pentomino" rect="600,288,720,320" style="roundrect" text_size="15"/>
+    <button id="b7" name="pulsar" label="Pulsar" rect="600,326,720,358" style="roundrect" text_size="15"/>
+    <button id="b8" name="gun" label="Glider gun" rect="600,364,720,396" style="roundrect" text_size="15"/>
+  </background>
+  <card id="c" name="board" background="bg"/>
+</stack>

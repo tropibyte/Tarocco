@@ -1,0 +1,55 @@
+<input format="1" date="2026-05-01">
+  <snap name="canvas"/>
+  <click x="100" y="26"/>
+  <mouse_down x="60" y="120"/><mouse_move x="90" y="160"/><mouse_move x="140" y="110"/><mouse_move x="190" y="170"/><mouse_up x="200" y="120"/>
+  <click x="180" y="26"/><click x="157" y="62"/><click x="293" y="62"/><click x="293" y="62"/>
+  <mouse_down x="60" y="220"/><mouse_move x="120" y="200"/><mouse_move x="180" y="240"/><mouse_up x="240" y="215"/>
+  <type>r2</type>
+  <mouse_down x="270" y="110"/><mouse_move x="350" y="150"/>
+  <snap name="dragging"/>
+  <mouse_up x="380" y="180"/>
+  <click x="520" y="26"/><click x="330" y="62"/><click x="125" y="62"/>
+  <mouse_down x="420" y="110"/><mouse_up x="520" y="180"/>
+  <type>v</type>
+  <mouse_down x="540" y="110"/><mouse_up x="610" y="180"/>
+  <type>e</type>
+  <mouse_down x="400" y="145"/><mouse_up x="640" y="145"/>
+  <type>l6s</type>
+  <mouse_down x="300" y="240"/><mouse_up x="600" y="300"/>
+  <type>b3</type>
+  <click x="300" y="150"/>
+  <tool name="brush" color="#00808080" width="24"/>
+  <mouse_down x="60" y="330"/><mouse_up x="260" y="330"/>
+  <type>t</type>
+  <key name="escape"/>
+  <snap name="drawn"/>
+  <click x="64" y="62"/>
+  <click x="578" y="422"/>
+  <click x="466" y="422"/>
+  <snap name="curves"/>
+  <tool name="oval" color="teal" width="6" filled="true" layer="card"/>
+  <mouse_down x="40" y="30" shift="true"/><mouse_up x="90" y="80"/>
+  <tool name="rect" filled="false"/>
+  <mouse_down x="30" y="20"/><mouse_up x="100" y="90"/>
+  <tool name="round" color="#7a3fc4" width="3"/>
+  <mouse_down x="20" y="10"/><mouse_up x="110" y="100"/>
+  <tool name="line" width="2"/>
+  <mouse_down x="110" y="100"/><mouse_up x="160" y="140"/>
+  <tool name="bucket" color="gold"/>
+  <click x="34" y="86"/>
+  <tool name="eraser" width="4"/>
+  <mouse_down x="20" y="55"/><mouse_up x="120" y="55"/>
+  <tool name="brush" color="#2f9e44" width="10" layer="background"/>
+  <mouse_down x="20" y="430"/><mouse_up x="380" y="430"/>
+  <tool name="browse" layer="card"/>
+  <snap name="tools"/>
+  <click x="578" y="422"/>
+  <click x="466" y="422"/>
+  <snap name="tree"/>
+  <click x="578" y="422"/>
+  <click x="466" y="422"/>
+  <snap name="robot"/>
+  <click x="578" y="422"/>
+  <type>w</type>
+  <snap name="wiped"/>
+</input>

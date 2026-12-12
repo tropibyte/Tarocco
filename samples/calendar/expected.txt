@@ -1,0 +1,66 @@
+@0 start
+= d7482939235438dc92b174562bcc24d9
+@1 snap start
+# snap start 960x640 b4ba03c0b4fc910d
+= d7482939235438dc92b174562bcc24d9
+@2 click 100,150
+= 9c99a09168d242da94fbd64a01e6ccd3
+@3 click 300,260
+= 2264fbb9dcbbc663b8d52c11e3b1ed1a
+@4 snap other_day
+# snap other_day 960x640 7dab85c4c9e92b21
+= 2264fbb9dcbbc663b8d52c11e3b1ed1a
+@5 click 760,560
+= 377d1357e752d27b83392e5bb6484989
+@6 type
+= 9da125b1da0cf366a7b52b26adf47674
+@7 click 374,40
+= c7c54aee588eb931ae2afb7ee572e9c7
+@8 click 426,40
+= 411e0d00471e2345efc0a31725b9bcb8
+@9 snap note_kept
+# snap note_kept 960x640 f647c58660d1d214
+= 411e0d00471e2345efc0a31725b9bcb8
+@10 click 880,40
+= 288127e6ac176beb47a28e8ea34a556c
+@11 snap new_york
+# snap new_york 960x640 72122390afa86cc2
+= 288127e6ac176beb47a28e8ea34a556c
+@12 key right
+= 2b43e3b01f5e5d2f9e10b6aa429b78f2
+@13 key right
+= fbe4c05b23ce2ab5738ab6a966ac2201
+@14 key up
+= 4215963ee8057fdd31de7b34ca24b5cb
+@15 key end
+= eaccaf14b40875a6a8ed73fe3900feb9
+@16 key right
+= 73e255aa7481fd49846264f96a19bff2
+@17 click 880,40
+= e3696b48d0a7b678bf96ae1f6bc56449
+@18 click 880,40
+= 0a75feca42fa4002a09daa87f562a998
+@19 click 880,40
+= 728b4e3ca31fa88ddeff03dec8464590
+@20 click 880,40
+= eef49a2358adae845a30250f5d4fb7f7
+@21 click 880,40
+= a201ec1be63f6ea67fcbb31262446811
+@22 click 880,40
+= 7461ba850f79621b19b8f2bc8b684e55
+@23 snap tromso
+# snap tromso 960x640 13d0cdba2eb939cd
+= 7461ba850f79621b19b8f2bc8b684e55
+@24 click 374,40
+= 0b49fdb092f104c7b8e99b9da4d63582
+@25 click 374,40
+= 1cdbb9f0ea2829178694251e704c63ff
+@26 key home
+= ee7f1dd4289a215e584427bbdcd0f3b0
+@27 snap midnight_sun
+# snap midnight_sun 960x640 c4ab4dc6c5bf71dd
+= ee7f1dd4289a215e584427bbdcd0f3b0
+@28 click 500,40
+= 7e2b494dd8f5d787a17bddce9fcf5c61
+@29 tick 300
+= e5f7f8be1406314b2c316e13873c59ef

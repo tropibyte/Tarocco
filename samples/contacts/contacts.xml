@@ -1,0 +1,78 @@
+<stack format="1" name="Contacts" width="640" height="400" theme="light">
+  <script><![CDATA[
+    made = 0
+    visits: dict[str, int] = {}
+
+    def open_stack():
+        update_status()
+
+    def open_card():
+        c = this_card()
+        key = c.name if c.name else "#" + str(c.index)
+        visits[key] = visits.get(key, 0) + 1
+        update_status()
+
+    def update_status():
+        c = this_card()
+        bg_field("status").text = f"Card {c.index + 1} of {this_stack().card_count}"
+
+    def new_card():
+        global made
+        made += 1
+        this_card().name = f"contact {made}"
+        bg_field("name").text = "New contact"
+
+    def close_field():
+        f = target()
+        if isinstance(f, Field):
+            print("changed", f.name, "to", repr(f.text))
+            if f.name == "email" and "@" not in f.text:
+                answer("That is not an e-mail address", "OK", "Keep")
+
+    def search_for(what: str):
+        if not find(what):
+            beep()
+            answer("Not found: " + what)
+
+    def delete_card():
+        print("deleting", this_card().name)
+  ]]></script>
+  <background id="b" name="person">
+    <field id="lname" name="l1" rect="24,24,110,50" style="transparent" lock_text="true" shared="true" align="right"><text>Name</text></field>
+    <field id="lmail" name="l2" rect="24,74,110,100" style="transparent" lock_text="true" shared="true" align="right"><text>E-mail</text></field>
+    <field id="lnote" name="l3" rect="24,124,110,150" style="transparent" lock_text="true" shared="true" align="right"><text>Notes</text></field>
+    <field id="name" name="name" rect="120,20,480,54"/>
+    <field id="email" name="email" rect="120,70,480,104" font="mono" text_size="14"/>
+    <field id="notes" name="notes" rect="120,120,480,300" style="scrolling"/>
+    <field id="status" name="status" rect="24,360,300,388" style="transparent" lock_text="true" shared="true" color="#5a6472" text_size="14"/>
+    <button id="prev" name="Prev" rect="510,20,610,54"><script><![CDATA[
+def mouse_up():
+    go_prev()
+]]></script></button>
+    <button id="next" name="Next" rect="510,64,610,98"><script><![CDATA[
+def mouse_up():
+    go_next()
+]]></script></button>
+    <button id="add" name="New" rect="510,120,610,154" style="default"><script><![CDATA[
+def mouse_up():
+    c = make_card()
+    print("made", c.name, c.index)
+]]></script></button>
+    <button id="del" name="Delete" rect="510,164,610,198" color="#c0362c"><script><![CDATA[
+def mouse_up():
+    if answer("Delete this card?", "Delete", "Cancel") == "Delete":
+        try:
+            remove_card()
+        except TaroError as e:
+            print("cannot:", e)
+]]></script></button>
+    <button id="find" name="Find" rect="510,220,610,254" style="shadow"><script><![CDATA[
+def mouse_up():
+    search_for(ask("Find what?", ""))
+]]></script></button>
+  </background>
+  <card id="ada" name="Ada" background="b"><fieldtext field="name">Ada Lovelace</fieldtext><fieldtext field="email">ada@engine.example</fieldtext><fieldtext field="notes">Wrote the first program.
+Liked Bernoulli numbers.</fieldtext></card>
+  <card id="alan" name="Alan" background="b"><fieldtext field="name">Alan Turing</fieldtext><fieldtext field="email">alan@machine.example</fieldtext><fieldtext field="notes">Imitation game. Universal machine. Long distance runner.</fieldtext></card>
+  <card id="grace" name="Grace" background="b"><fieldtext field="name">Grace Hopper</fieldtext><fieldtext field="email">grace@navy.example</fieldtext><fieldtext field="notes">Compilers! Found a moth.</fieldtext></card>
+</stack>

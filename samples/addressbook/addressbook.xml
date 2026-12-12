@@ -1,0 +1,150 @@
+<stack format="1" name="AddressBook" width="760" height="520" theme="light" fill="#f2f4f8">
+  <script src="book.py"/>
+  <background id="bi" name="indexbg"/>
+  <background id="bp" name="person">
+    <field id="heading" name="heading" rect="134,34,560,80" style="transparent" lock_text="true" text_size="28" text_style="bold"/>
+    <field id="star" name="star" rect="0,0,1,1" style="transparent" lock_text="true"/>
+    <button id="bstar" name="star" label="Favourite" rect="140,84,260,112" style="checkbox"/>
+    <field id="lfirst" name="lfirst" rect="20,134,120,160" style="transparent" lock_text="true" shared="true" align="right" color="#56607a" text_size="14"><text>First name</text></field>
+    <field id="ffirst" name="first" rect="128,130,430,162"/>
+    <field id="llast" name="llast" rect="20,174,120,200" style="transparent" lock_text="true" shared="true" align="right" color="#56607a" text_size="14"><text>Last name</text></field>
+    <field id="flast" name="last" rect="128,170,430,202"/>
+    <field id="lcompany" name="lcompany" rect="20,214,120,240" style="transparent" lock_text="true" shared="true" align="right" color="#56607a" text_size="14"><text>Company</text></field>
+    <field id="fcompany" name="company" rect="128,210,430,242"/>
+    <field id="lphone" name="lphone" rect="20,254,120,280" style="transparent" lock_text="true" shared="true" align="right" color="#56607a" text_size="14"><text>Phone</text></field>
+    <field id="fphone" name="phone" rect="128,250,430,282"/>
+    <field id="lmobile" name="lmobile" rect="20,294,120,320" style="transparent" lock_text="true" shared="true" align="right" color="#56607a" text_size="14"><text>Mobile</text></field>
+    <field id="fmobile" name="mobile" rect="128,290,430,322"/>
+    <field id="lemail" name="lemail" rect="20,334,120,360" style="transparent" lock_text="true" shared="true" align="right" color="#56607a" text_size="14"><text>E-mail</text></field>
+    <field id="femail" name="email" rect="128,330,430,362"/>
+    <field id="lstreet" name="lstreet" rect="20,374,120,400" style="transparent" lock_text="true" shared="true" align="right" color="#56607a" text_size="14"><text>Street</text></field>
+    <field id="fstreet" name="street" rect="128,370,430,402"/>
+    <field id="lcity" name="lcity" rect="20,414,120,440" style="transparent" lock_text="true" shared="true" align="right" color="#56607a" text_size="14"><text>City</text></field>
+    <field id="fcity" name="city" rect="128,410,430,442"/>
+    <field id="lbirthday" name="lbirthday" rect="20,454,120,480" style="transparent" lock_text="true" shared="true" align="right" color="#56607a" text_size="14"><text>Birthday</text></field>
+    <field id="fbirthday" name="birthday" rect="128,450,430,482"/>
+    <field id="lnotes" name="lnotes" rect="450,104,560,128" style="transparent" lock_text="true" shared="true" color="#56607a" text_size="14"><text>Notes</text></field>
+    <field id="fnotes" name="notes" rect="450,130,740,370" style="scrolling"/>
+    <button id="pindex" name="index" label="Index" rect="450,392,540,430" style="default"/>
+    <button id="pbefore" name="before" label="Previous" rect="548,392,638,430" style="roundrect"/>
+    <button id="pafter" name="after" label="Next" rect="646,392,736,430" style="roundrect"/>
+    <button id="pnew" name="new" label="New person" rect="450,440,540,478" style="roundrect"/>
+    <button id="pdelete" name="delete" label="Delete" rect="548,440,638,478" style="roundrect" color="#c0362c"/>
+  </background>
+  <card id="idx" name="index" background="bi">
+    <field id="title" name="title" rect="20,12,300,54" style="transparent" lock_text="true" text_size="30" text_style="bold"><text>Address Book</text></field>
+    <field id="fl" name="fl" rect="262,22,318,46" style="transparent" lock_text="true" align="right" color="#56607a" text_size="15"><text>Find</text></field>
+    <field id="search" name="search" rect="320,18,620,50" style="roundrect"/>
+    <button id="clear" name="clear" label="Clear" rect="630,18,700,50" style="link"/>
+    <button id="tAll" name="tabAll" label="All" rect="20,62,54,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tA" name="tabA" label="A" rect="56,62,81,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tB" name="tabB" label="B" rect="82,62,107,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tC" name="tabC" label="C" rect="108,62,133,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tD" name="tabD" label="D" rect="134,62,159,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tE" name="tabE" label="E" rect="160,62,185,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tF" name="tabF" label="F" rect="186,62,211,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tG" name="tabG" label="G" rect="212,62,237,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tH" name="tabH" label="H" rect="238,62,263,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tI" name="tabI" label="I" rect="264,62,289,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tJ" name="tabJ" label="J" rect="290,62,315,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tK" name="tabK" label="K" rect="316,62,341,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tL" name="tabL" label="L" rect="342,62,367,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tM" name="tabM" label="M" rect="368,62,393,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tN" name="tabN" label="N" rect="394,62,419,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tO" name="tabO" label="O" rect="420,62,445,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tP" name="tabP" label="P" rect="446,62,471,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tQ" name="tabQ" label="Q" rect="472,62,497,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tR" name="tabR" label="R" rect="498,62,523,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tS" name="tabS" label="S" rect="524,62,549,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tT" name="tabT" label="T" rect="550,62,575,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tU" name="tabU" label="U" rect="576,62,601,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tV" name="tabV" label="V" rect="602,62,627,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tW" name="tabW" label="W" rect="628,62,653,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tX" name="tabX" label="X" rect="654,62,679,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tY" name="tabY" label="Y" rect="680,62,705,88" style="opaque" text_size="14" radius="4"/>
+    <button id="tZ" name="tabZ" label="Z" rect="706,62,731,88" style="opaque" text_size="14" radius="4"/>
+    <button id="r0" name="row0" label="" rect="20,98,520,126" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r1" name="row1" label="" rect="20,129,520,157" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r2" name="row2" label="" rect="20,160,520,188" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r3" name="row3" label="" rect="20,191,520,219" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r4" name="row4" label="" rect="20,222,520,250" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r5" name="row5" label="" rect="20,253,520,281" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r6" name="row6" label="" rect="20,284,520,312" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r7" name="row7" label="" rect="20,315,520,343" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r8" name="row8" label="" rect="20,346,520,374" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r9" name="row9" label="" rect="20,377,520,405" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r10" name="row10" label="" rect="20,408,520,436" style="rectangle" align="left" text_size="15" radius="4"/>
+    <button id="r11" name="row11" label="" rect="20,439,520,467" style="rectangle" align="left" text_size="15" radius="4"/>
+    <field id="count" name="count" rect="20,476,520,502" style="transparent" lock_text="true" color="#56607a" text_size="14"/>
+    <button id="inew" name="new" label="New person" rect="540,98,740,134" style="default"/>
+    <button id="isort" name="sort" label="Sort: last" rect="540,142,740,178" style="roundrect"/>
+    <button id="iup" name="up" label="Page up" rect="540,186,740,222" style="roundrect"/>
+    <button id="idown" name="down" label="Page down" rect="540,230,740,266" style="roundrect"/>
+    <button id="iundo" name="undo" label="Undo delete" rect="540,274,740,310" style="roundrect"/>
+    <button id="iexport" name="export" label="Print list" rect="540,318,740,354" style="shadow"/>
+    <field id="sl" name="sl" rect="540,366,740,390" style="transparent" lock_text="true" text_size="14" text_style="bold"><text>Birthdays soon</text></field>
+    <field id="soon" name="soon" rect="540,390,740,502" style="opaque" lock_text="true" text_size="14" radius="6"/>
+  </card>
+  <card id="p0" name="Ada Lovelace" background="bp">
+    <fieldtext field="ffirst">Ada</fieldtext>
+    <fieldtext field="flast">Lovelace</fieldtext>
+    <fieldtext field="fcompany">Analytical Engines</fieldtext>
+    <fieldtext field="fphone">+44 20 7946 0001</fieldtext>
+    <fieldtext field="femail">ada@engine.example</fieldtext>
+    <fieldtext field="fstreet">12 St James Sq</fieldtext>
+    <fieldtext field="fcity">London</fieldtext>
+    <fieldtext field="fbirthday">1815-12-10</fieldtext>
+    <fieldtext field="fnotes">Wrote the first program.</fieldtext>
+    <fieldtext field="star">yes</fieldtext>
+  </card>
+  <card id="p1" name="Alan Turing" background="bp">
+    <fieldtext field="ffirst">Alan</fieldtext>
+    <fieldtext field="flast">Turing</fieldtext>
+    <fieldtext field="fcompany">Bletchley Park</fieldtext>
+    <fieldtext field="fphone">01908 640404</fieldtext>
+    <fieldtext field="femail">alan@machine.example</fieldtext>
+    <fieldtext field="fcity">Wilmslow</fieldtext>
+    <fieldtext field="fbirthday">1912-06-23</fieldtext>
+    <fieldtext field="fnotes">Runner, too.</fieldtext>
+  </card>
+  <card id="p2" name="Grace Hopper" background="bp">
+    <fieldtext field="ffirst">Grace</fieldtext>
+    <fieldtext field="flast">Hopper</fieldtext>
+    <fieldtext field="fcompany">Navy</fieldtext>
+    <fieldtext field="fmobile">202-555-0143</fieldtext>
+    <fieldtext field="femail">grace@navy.example</fieldtext>
+    <fieldtext field="fcity">Arlington</fieldtext>
+    <fieldtext field="fbirthday">1906-12-09</fieldtext>
+    <fieldtext field="fnotes">Found a moth.</fieldtext>
+  </card>
+  <card id="p3" name="Émilie du Châtelet" background="bp">
+    <fieldtext field="ffirst">Émilie</fieldtext>
+    <fieldtext field="flast">du Châtelet</fieldtext>
+    <fieldtext field="femail">emilie@cirey.example</fieldtext>
+    <fieldtext field="fcity">Cirey</fieldtext>
+    <fieldtext field="fbirthday">1706-12-17</fieldtext>
+    <fieldtext field="fnotes">Translated Newton.</fieldtext>
+  </card>
+  <card id="p4" name="Katherine Johnson" background="bp">
+    <fieldtext field="ffirst">Katherine</fieldtext>
+    <fieldtext field="flast">Johnson</fieldtext>
+    <fieldtext field="fcompany">NASA</fieldtext>
+    <fieldtext field="fphone">757-555-0100</fieldtext>
+    <fieldtext field="femail">kj@nasa.example</fieldtext>
+    <fieldtext field="fcity">Hampton</fieldtext>
+    <fieldtext field="fbirthday">1918-08-26</fieldtext>
+  </card>
+  <card id="p5" name="Srinivasa Ramanujan" background="bp">
+    <fieldtext field="ffirst">Srinivasa</fieldtext>
+    <fieldtext field="flast">Ramanujan</fieldtext>
+    <fieldtext field="fcity">Kumbakonam</fieldtext>
+    <fieldtext field="fbirthday">1887-12-22</fieldtext>
+    <fieldtext field="fnotes">1729</fieldtext>
+  </card>
+  <card id="p6" name="Home Computer Club" background="bp">
+    <fieldtext field="fcompany">Home Computer Club</fieldtext>
+    <fieldtext field="fphone">650 555 0199</fieldtext>
+    <fieldtext field="femail">club@home.example</fieldtext>
+    <fieldtext field="fcity">Menlo Park</fieldtext>
+  </card>
+</stack>

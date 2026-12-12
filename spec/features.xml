@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every feature has an ID, the session that delivers it, and at least one automated test (enforced by tarotrace). -->
+<features>
+  <feature id="BUILD" session="1">Builds without warnings with g++ and clang++, debug, release and sanitizers</feature>
+  <feature id="SANITIZE" session="1">Unit tests, compiler and interpreter are clean under ASan and UBSan</feature>
+  <feature id="COVERAGE" session="1">At least 90% of lines of every component are executed by tests</feature>
+  <feature id="DEP-RULES" session="1">Components respect the layering rules; only C++ and the standard library ship</feature>
+  <feature id="TEST-FRAME" session="1">Unit-test framework</feature>
+  <feature id="TEST-SELF" session="1">Test tools are themselves tested for being able to fail</feature>
+  <feature id="TRACE-GATE" session="1">Traceability gate from features to tests</feature>
+  <feature id="FAULT-SWITCH" session="1">Planted faults exist only in fault builds</feature>
+  <feature id="FAULT-ALL" session="1">Every planted fault is caught by a suite</feature>
+  <feature id="CLI" session="1">Command lines: options, messages and exit codes</feature>
+  <feature id="DIAG-POS" session="1">Every diagnostic has a code, file, line and column</feature>
+  <feature id="BASE-UTF8" session="1">UTF-8 validation, decoding and counting</feature>
+  <feature id="BASE-HASH" session="1">SHA-256 and FNV-1a</feature>
+  <feature id="BASE-DIAG" session="1">Diagnostic list and its text form</feature>
+  <feature id="BASE-FILE" session="1">File and path helpers</feature>
+  <feature id="XML-ELEM" session="1">XML elements</feature>
+  <feature id="XML-ATTR" session="1">XML attributes and their normalisation</feature>
+  <feature id="XML-TEXT" session="1">XML text and line endings</feature>
+  <feature id="XML-CDATA" session="1">CDATA sections and the ]]&gt; trap</feature>
+  <feature id="XML-REF" session="1">Character and predefined entity references</feature>
+  <feature id="XML-REJECT" session="1">Malformed and unsupported XML is refused</feature>
+  <feature id="XML-LIMIT" session="1">Limits on size, depth and counts</feature>
+  <feature id="XML-POS" session="1">Source positions of text and errors</feature>
+  <feature id="XML-C14N" session="1">Canonical XML output</feature>
+  <feature id="XML-WRITE" session="1">XML writer round trip</feature>
+  <feature id="XML-ESCAPE" session="1">Escaping of characters XML cannot hold</feature>
+  <feature id="STK-LOAD" session="1">Stack files load into the model</feature>
+  <feature id="STK-VALID" session="1">Every invalid stack is refused with a position</feature>
+  <feature id="STK-PROJECT" session="1">Projects of several stacks and a Home stack</feature>
+  <feature id="STK-CANON" session="1">Canonical stack form</feature>
+  <feature id="STK-SCRIPT" session="1">Script extraction: CDATA, dedent, src</feature>
+  <feature id="LANG-LEX" session="1">Tokens</feature>
+  <feature id="LANG-PARSE" session="1">Syntax tree equal to CPython's, with positions</feature>
+  <feature id="LANG-FSTR" session="1">f-string syntax</feature>
+  <feature id="LANG-RESERVED" session="1">Reserved words: one list, a specific error for every clash</feature>
+  <feature id="LANG-REJECT" session="1">Unsupported syntax is refused with a clear message; every diagnostic is tested</feature>
+  <feature id="FUZZ-XML" session="1">XML reader survives mutated input</feature>
+  <feature id="FUZZ-SCRIPT" session="1">Front end and code generator survive mutated scripts</feature>
+  <feature id="FUZZ-INPUT" session="1">Input reader survives mutated input</feature>
+  <feature id="FUZZ-SPEC" session="1">Number parsing and format specifications survive mutated input</feature>
+  <feature id="SAMPLES" session="1">Sample stacks</feature>
+
+  <feature id="SEM-RESOLVE" session="2">Names, objects and messages are resolved at compile time</feature>
+  <feature id="SEM-TYPES" session="2">Type inference</feature>
+  <feature id="SEM-CLASS" session="2">Inference for classes and inheritance</feature>
+  <feature id="SEM-OPT" session="2">Optional types and narrowing</feature>
+  <feature id="SEM-CALLS" session="2">Argument checking</feature>
+  <feature id="SEM-FLOW" session="2">Definite assignment, return paths, exception statements</feature>
+  <feature id="SEM-MSG" session="2">Message signatures across handlers and sends</feature>
+  <feature id="LNG-INT" session="2">64-bit integers that stop on overflow</feature>
+  <feature id="LNG-FLOAT" session="2">Floats</feature>
+  <feature id="LNG-MATH" session="2">The math module</feature>
+  <feature id="LNG-STR" session="2">Strings</feature>
+  <feature id="LNG-FSTR" session="2">Formatted strings</feature>
+  <feature id="LNG-LIST" session="2">Lists</feature>
+  <feature id="LNG-DICT" session="2">Dictionaries</feature>
+  <feature id="LNG-TUPLE" session="2">Tuples</feature>
+  <feature id="LNG-CTRL" session="2">Control flow and conditions</feature>
+  <feature id="LNG-FUNC" session="2">Functions, defaults and keywords</feature>
+  <feature id="LNG-CLASS" session="2">Classes, inheritance, operators</feature>
+  <feature id="LNG-EXC" session="2">Exceptions</feature>
+  <feature id="LNG-OPT" session="2">None and optional values</feature>
+  <feature id="LNG-ITER" session="2">Ranges and iteration helpers</feature>
+  <feature id="LNG-VARS" session="2">Script variables by containment</feature>
+  <feature id="LNG-GLOBAL" session="2">Project-wide globals</feature>
+  <feature id="LNG-LIMIT" session="2">Step, memory, depth and integer limits</feature>
+  <feature id="LNG-PROG" session="2">Whole programs</feature>
+  <feature id="NUM-INT" session="2">Integer arithmetic rules</feature>
+  <feature id="NUM-FLOAT" session="2">Float floor division and remainder</feature>
+  <feature id="NUM-DIV" session="2">Correctly rounded integer division</feature>
+  <feature id="NUM-CMP" session="2">Exact int and float comparison</feature>
+  <feature id="NUM-ROUND" session="2">Rounding</feature>
+  <feature id="NUM-REPR" session="2">Float and string representation</feature>
+  <feature id="NUM-PARSE" session="2">Number parsing</feature>
+  <feature id="NUM-FORMAT" session="2">Format specifications</feature>
+  <feature id="NUM-MATH" session="2">Deterministic elementary functions</feature>
+  <feature id="RNG" session="2">Random numbers as part of the state</feature>
+  <feature id="WORLD-PROP" session="2">Object properties</feature>
+  <feature id="WORLD-TEXT" session="2">Per-card and shared background text</feature>
+  <feature id="WORLD-LOOKUP" session="2">Lookup by name</feature>
+  <feature id="WORLD-NAV" session="2">Navigation steps</feature>
+  <feature id="WORLD-CARD" session="2">Creating and deleting cards</feature>
+  <feature id="WORLD-FIND" session="2">Finding text</feature>
+  <feature id="WORLD-DUMP" session="2">State dump reflects every property</feature>
+  <feature id="WORLD-BLOB" session="2">Compact initial state</feature>
+  <feature id="WORLD-HIT" session="2">Hit testing</feature>
+  <feature id="WORLD-EDIT" session="2">Text editing</feature>
+  <feature id="INPUT-FORMAT" session="2">Recorded input format</feature>
+  <feature id="LOOP-START" session="2">Start-up sequence</feature>
+  <feature id="LOOP-MOUSE" session="2">Mouse events</feature>
+  <feature id="LOOP-KEY" session="2">Keys and focus</feature>
+  <feature id="LOOP-TICK" session="2">Clock, idle, wheel</feature>
+  <feature id="LOOP-HASH" session="2">State hash after every event</feature>
+  <feature id="LOOP-ERR" session="2">Trace lines</feature>
+  <feature id="MSG-PATH" session="2">Message path order</feature>
+  <feature id="MSG-BG" session="2">Background parts pass through the current card</feature>
+  <feature id="MSG-HOME" session="2">Home stack is last on the path</feature>
+  <feature id="MSG-DYN" session="2">Dynamic path after navigation</feature>
+  <feature id="MSG-FORWARD" session="2">forward()</feature>
+  <feature id="MSG-SEND" session="2">send() and target()</feature>
+  <feature id="MSG-TARGET" session="2">target() stays the first recipient of the event; only send changes it</feature>
+  <feature id="MSG-DIRECT" session="2">Statically resolved handlers</feature>
+  <feature id="MSG-ENGINE" session="2">Engine messages and their order</feature>
+  <feature id="MSG-INJECT" session="2">Injected messages with typed arguments</feature>
+  <feature id="MSG-ERROR" session="2">Script errors: position, report, state kept</feature>
+  <feature id="TARO-OBJ" session="2">Objects and properties from scripts</feature>
+  <feature id="TARO-NAV" session="2">Navigation from scripts</feature>
+  <feature id="TARO-CHUNK" session="2">Words, lines and items</feature>
+  <feature id="TARO-DIALOG" session="2">answer and ask</feature>
+  <feature id="TARO-TIME" session="2">ticks, wait, beep</feature>
+  <feature id="TARO-DATE" session="2">Virtual date and time</feature>
+  <feature id="TARO-MOUSE" session="8">mouse_loc, click_loc and mouse come from the recorded event</feature>
+  <feature id="GEN-PROG" session="2">Random programs agree with CPython</feature>
+  <feature id="GEN-STACK" session="2">Random stacks and input agree between engines</feature>
+
+  <feature id="IR-VERIFY" session="3">IR verifier</feature>
+  <feature id="IR-LOWER" session="3">Lowering to IR</feature>
+  <feature id="IR-DATA" session="3">Static data and layout contract</feature>
+  <feature id="X64-ENC" session="3">Instruction encoder equals objdump</feature>
+  <feature id="ELF-LINK" session="3">Template linking</feature>
+  <feature id="ELF-REPRO" session="3">Reproducible binaries</feature>
+  <feature id="RT-CORE" session="3">Compiled programs behave like the interpreter</feature>
+  <feature id="RT-GC" session="3">Garbage collection</feature>
+  <feature id="RT-EXC" session="3">Exceptions in compiled code</feature>
+  <feature id="RT-DISPATCH" session="3">Message dispatch in compiled code</feature>
+  <feature id="RT-LIMIT" session="3">Limits in compiled code strike at the same step</feature>
+  <feature id="DIFF-TRACE" session="3">Traces compared between engines</feature>
+  <feature id="DIFF-STATE" session="3">States compared between engines</feature>
+  <feature id="DIFF-FRAME" session="3">Frames compared between engines</feature>
+  <feature id="DET-RUN" session="3">Same results in any environment</feature>
+  <feature id="AUDIT-1" session="3">Static binary, no writable code</feature>
+  <feature id="AUDIT-2" session="3">No compiler or interpreter linked in</feature>
+  <feature id="AUDIT-3" session="3">No script text in the binary</feature>
+  <feature id="AUDIT-4" session="3">Runs in an empty filesystem</feature>
+  <feature id="AUDIT-5" session="3">System calls on an allow-list</feature>
+  <feature id="AUDIT-6" session="3">Scripts become code, not data</feature>
+  <feature id="FUZZ-BINARY" session="3">PNG, blob and ELF readers survive mutated input</feature>
+
+  <feature id="RND-PNG" session="4">PNG reader and writer</feature>
+  <feature id="RND-PATH" session="4">Antialiased path filling</feature>
+  <feature id="RND-RECT" session="4">Rectangles and clipping</feature>
+  <feature id="RND-ROUND" session="4">Rounded rectangles, ellipses, strokes</feature>
+  <feature id="RND-REF" session="4">Fast drawing equals the slow reference</feature>
+  <feature id="RND-TEXT" session="4">Text drawing</feature>
+  <feature id="FONT-METRICS" session="4">Font metrics</feature>
+  <feature id="FONT-OUTLINE" session="4">Glyph outlines</feature>
+  <feature id="FONT-RASTER" session="4">Glyph coverage</feature>
+  <feature id="FONT-CLASSIC" session="4">Classic font names map to bundled fonts</feature>
+  <feature id="FONT-FALLBACK" session="4">Missing characters fall back to other fonts, then to a box</feature>
+  <feature id="FONT-ASCII" session="4">ASCII goldens of glyphs</feature>
+  <feature id="TEXT-LAYOUT" session="4">Line breaking and alignment</feature>
+  <feature id="TEXT-HIT" session="4">Click to character</feature>
+  <feature id="RND-BUTTON" session="4">Button styles and states</feature>
+  <feature id="RND-FIELD" session="4">Field styles, scrolling, selection</feature>
+  <feature id="RND-FOCUS" session="4">Focus, caret and selection</feature>
+  <feature id="RND-THEME" session="4">Light, dark and classic themes</feature>
+  <feature id="RND-CARD" session="4">Card composition</feature>
+  <feature id="RND-SCALE" session="4">High-density output</feature>
+  <feature id="RND-PURE" session="4">No floating point, no side effects</feature>
+  <feature id="RND-SHEET" session="4">Contact sheet of goldens</feature>
+  <feature id="GOLDEN" session="4">Golden images</feature>
+  <feature id="GOLD-WORKFLOW" session="4">Golden comparison and blessing</feature>
+  <feature id="DIFF-TOOL" session="5">tarodiff finds and locates the first difference</feature>
+  <feature id="GEN-COVER" session="5">Generated code uses every construct (measured)</feature>
+  <feature id="SHRINK" session="5">Automatic shrinking of differing projects</feature>
+  <feature id="REPORT" session="5">Generated success report with evidence</feature>
+  <feature id="APP-CALC" session="5">Scientific calculator sample against sympy</feature>
+  <feature id="APP-CAL" session="5">Calendar sample against almanac values and a second theory</feature>
+  <feature id="APP-BOOK" session="5">Address book sample against a model in Python</feature>
+  <feature id="APP-LIFE" session="5">Life sample against numpy</feature>
+  <feature id="CORPUS" session="5">The samples use every construct of the language and the formats</feature>
+  <feature id="PNT-BLEND" session="6">Blending on transparent layers</feature>
+  <feature id="PNT-FILL" session="6">Flood fill</feature>
+  <feature id="PNT-LINE" session="6">Thick lines</feature>
+  <feature id="PNT-PNG" session="6">Transparent PNG files</feature>
+  <feature id="PNT-IMAGE" session="6">Embedded pictures</feature>
+  <feature id="PNT-OPS" session="6">Paint operations and their errors</feature>
+  <feature id="PNT-RENDER" session="6">Paint layers in drawing order</feature>
+  <feature id="PNT-TOOLS" session="6">Paint tools driven by events</feature>
+  <feature id="PNT-PALETTE" session="8">Palette buttons work while a paint tool is chosen</feature>
+  <feature id="PNT-BLOB" session="6">Layers in the initial state</feature>
+  <feature id="PNT-SCRIPT" session="6">Painting from scripts</feature>
+  <feature id="IMG-SAVE" session="7">A saved image continues exactly where it was saved</feature>
+  <feature id="IMG-CROSS" session="7">Images move between the interpreter and the binary</feature>
+  <feature id="IMG-VALUES" session="7">Every kind of value survives an image</feature>
+  <feature id="IMG-REFUSE" session="7">Damaged, foreign and unknown images are refused</feature>
+  <feature id="IMG-FORGED" session="7">Forged images are refused or run safely</feature>
+  <feature id="RPL-RECORD" session="7">Sessions are recorded and replay to the same state</feature>
+  <feature id="RPL-LIVE" session="7">Live sessions replay headless</feature>
+  <feature id="LIVE-PROTO" session="8">Live protocol between a running stack and a window</feature>
+  <feature id="LIVE-WINDOW" session="8">Live window: real input, exact pixels, replayable sessions</feature>
+  <feature id="PLAY" session="8">./play: stacks in windows a person can use</feature>
+  <feature id="A64-ENC" session="9">64-bit ARM instructions</feature>
+  <feature id="A64-EMU" session="9">ARM emulator for tests</feature>
+  <feature id="A64-RT" session="9">The runtime and its numbers on 64-bit ARM</feature>
+  <feature id="A64-GEN" session="9">Stacks compiled for Android on 64-bit ARM</feature>
+  <feature id="AND-X64" session="9">Stacks compiled for Android on x86-64</feature>
+  <feature id="AND-SHELL" session="9">The Android app around a stack: touch, keyboard, dialogs, leaving and returning</feature>
+  <feature id="AND-APK" session="9">Packing stacks into an installable app</feature>
+</features>

@@ -1,0 +1,69 @@
+@0 start
+= 7d3ba7830995fba40209f985a83a380e
+@1 snap ada
+# snap ada 640x400 d156b32ca6adf2de
+= 7d3ba7830995fba40209f985a83a380e
+@2 click 560,80
+= 0ebce18d24c82c0f5bf07deeb5fe55cc
+@3 snap alan
+# snap alan 640x400 0cc9b2f22102693a
+= 0ebce18d24c82c0f5bf07deeb5fe55cc
+@4 click 560,240
+? ask 'Find what?' -> 'moth'
+= 0bf6383d05ee4fe356852de0072ef2a2
+@5 snap found
+# snap found 640x400 1fb969867775a240
+= 0bf6383d05ee4fe356852de0072ef2a2
+@6 click 560,240
+? ask 'Find what?' -> 'zebra'
+* beep
+? answer 'Not found: zebra' -> 'OK'
+= 0b5cf2fee44aaf45ff2d66d6e292f96b
+@7 click 560,140
+> made contact 1 3
+= 179bf4d8c633b487e13c0e02b4934681
+@8 snap new
+# snap new 640x400 aa8215b53bb91008
+= 179bf4d8c633b487e13c0e02b4934681
+@9 click 300,35
+= 10dfd8727fa1903b505e2916c477bbd9
+@10 key select_all
+= 750767773e886fb3b6562e96d4b73d67
+@11 type
+> changed name to 'Tim Berners-Lee'
+> changed email to 'tim.example'
+? answer 'That is not an e-mail address' -> 'OK'
+= e8903d5d955c68e23048b7352d61cc37
+@12 snap filled
+# snap filled 640x400 391c095be74ad560
+= e8903d5d955c68e23048b7352d61cc37
+@13 click 560,80
+> changed notes to 'Invented the web'
+= 3e19cffbd5e8a779b0c3d6d6ba815ace
+@14 click 560,180
+? answer 'Delete this card?' -> 'Cancel'
+= 0eff5581e2c1362dc1fb22168b308877
+@15 click 560,180
+? answer 'Delete this card?' -> 'Delete'
+> deleting Ada
+= e53d6aa966a6f3172fe41b4da8e58cd1
+@16 snap deleted
+# snap deleted 640x400 61dbc66e058163b9
+= e53d6aa966a6f3172fe41b4da8e58cd1
+@17 click 560,35
+= 107e5a04a871eb406d45ed18f8e94c2c
+@18 click 560,180
+? answer 'Delete this card?' -> 'Delete'
+> deleting contact 1
+= b23cb53843fe29d0716cf7c861187efa
+@19 click 560,180
+? answer 'Delete this card?' -> 'Delete'
+> deleting Alan
+= 0320f6ef4457e22a1b420caa2431ff37
+@20 click 560,180
+? answer 'Delete this card?' -> 'Delete'
+> cannot: cannot delete the only card in a stack
+= cea5900cc59cbe2691cb8ca7831001b0
+@21 snap last
+# snap last 640x400 601a0f2905caaf5d
+= cea5900cc59cbe2691cb8ca7831001b0

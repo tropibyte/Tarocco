@@ -1,0 +1,5 @@
+<project format="1" name="Gallery" start="Gallery-light">
+  <stack src="light.xml"/>
+  <stack src="dark.xml"/>
+  <stack src="classic.xml"/>
+</project>

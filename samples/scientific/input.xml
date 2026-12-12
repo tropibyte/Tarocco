@@ -1,0 +1,26 @@
+<input format="1">
+<snap name="start"/>
+<click x="50" y="167"/><click x="198" y="510"/><click x="50" y="559"/><click x="420" y="412"/><click x="272" y="559"/><click x="50" y="265"/><click x="50" y="510"/><click x="198" y="461"/><click x="420" y="412"/><click x="420" y="461"/>
+<snap name="sine"/>
+<click x="272" y="461"/><click x="124" y="510"/><click x="420" y="461"/>
+<type>solve(x^2-5x+6=0)</type><key name="return"/>
+<snap name="solved"/>
+<type>diff(x^3*sin(x))</type><key name="return"/>
+<type>expand((x+1)^5)</type><key name="return"/>
+<type>solve(x^3=8)</type><key name="return"/>
+<type>integrate(x^2,0,3)</type><key name="return"/>
+<type>factor(360360)</type><key name="return"/>
+<snap name="algebra"/>
+<type>1/0</type><key name="return"/>
+<snap name="error"/>
+<click x="420" y="118"/><click x="50" y="118"/>
+<type>r=2.5</type><key name="return"/><type>pi r^2</type><key name="return"/>
+<click x="124" y="118"/><click x="198" y="118"/><click x="272" y="559"/><click x="50" y="510"/><click x="420" y="461"/>
+<type>plot(x^3-4x)</type><key name="return"/>
+<snap name="plotted"/>
+<click x="50" y="118"/><click x="420" y="118"/><click x="420" y="314"/><click x="50" y="167"/><click x="346" y="461"/><click x="420" y="412"/><click x="420" y="412"/><click x="420" y="461"/>
+<snap name="sine_wave"/>
+<type>5!</type>
+<click x="346" y="118"/>
+<type>!/3!</type><key name="return"/><type>ncr(10,3)</type><key name="return"/><type>solve(cos(x)=0.5)</type><key name="return"/>
+</input>

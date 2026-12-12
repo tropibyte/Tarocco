@@ -1,0 +1,37 @@
+<input format="1" date="2026-12-01T10:00:00">
+  <snap name="index"/>
+  <click x="200" y="112"/>
+  <snap name="person"/>
+  <click x="590" y="410"/>
+  <click x="495" y="410"/>
+  <click x="470" y="34"/><type>châ</type><key name="return"/>
+  <snap name="search"/>
+  <click x="660" y="34"/>
+  <click x="357" y="75"/>
+  <click x="37" y="75"/>
+  <click x="640" y="160"/>
+  <click x="640" y="116"/>
+  <click x="300" y="146"/><type>Tim	Berners-Lee	CERN	call me	</type>
+  <reply>OK</reply>
+  <click x="300" y="266"/><key name="select_all"/><type>+41 22 555 01 01		tim(at)cern	</type>
+  <reply>OK</reply>
+  <key name="tab" shift="true"/><key name="select_all"/><type>tim@cern.example			1955-06-08	Invented the web, "by accident",
+he says.</type>
+  <click x="200" y="98"/>
+  <snap name="new_person"/>
+  <click x="495" y="410"/>
+  <click x="640" y="336"/>
+  <click x="200" y="205"/>
+  <click x="590" y="460"/>
+  <reply>Cancel</reply>
+  <click x="590" y="460"/>
+  <reply>Delete</reply>
+  <snap name="after_delete"/>
+  <click x="640" y="292"/>
+  <click x="495" y="410"/>
+  <snap name="restored"/>
+  <send target="AddressBook" message="import_line"><arg type="str">Donald,Knuth,Stanford,,,,,,1938-01-10,"TeX, ""The Art"""</arg></send>
+  <send target="AddressBook" message="import_line"><arg type="str">too,few</arg></send>
+  <send target="AddressBook" message="set_search"><arg type="str">art</arg></send>
+  <snap name="imported"/>
+</input>

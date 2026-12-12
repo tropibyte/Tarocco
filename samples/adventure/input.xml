@@ -1,0 +1,43 @@
+<input format="1">
+  <snap name="start"/>
+  <click x="452" y="345"/>
+  <click x="452" y="413"/>
+  <click x="200" y="408"/><type>look</type><key name="return"/>
+  <click x="200" y="408"/><type>look sign</type><key name="return"/>
+  <click x="200" y="408"/><type>take sign</type><key name="return"/>
+  <click x="200" y="408"/><type>take lamp</type><key name="return"/>
+  <click x="200" y="408"/><type>n</type><key name="return"/>
+  <click x="200" y="408"/><type>take armour</type><key name="return"/>
+  <click x="200" y="408"/><type>take all</type><key name="return"/>
+  <click x="200" y="408"/><type>eat apple</type><key name="return"/>
+  <click x="200" y="408"/><type>east</type><key name="return"/>
+  <snap name="middle"/>
+  <click x="200" y="408"/><type>up</type><key name="return"/>
+  <click x="200" y="408"/><type>dance</type><key name="return"/>
+  <click x="200" y="408"/><type>down</type><key name="return"/>
+  <click x="200" y="408"/><type>take key</type><key name="return"/>
+  <click x="200" y="408"/><type>use lamp</type><key name="return"/>
+  <click x="200" y="408"/><type>look</type><key name="return"/>
+  <click x="200" y="408"/><type>take silver key</type><key name="return"/>
+  <click x="200" y="408"/><type>take rusty</type><key name="return"/>
+  <click x="200" y="408"/><type>u</type><key name="return"/>
+  <click x="200" y="408"/><type>use silver</type><key name="return"/>
+  <click x="200" y="408"/><type>use rusty</type><key name="return"/>
+  <click x="200" y="408"/><type>u</type><key name="return"/>
+  <click x="200" y="408"/><type>look crown</type><key name="return"/>
+  <click x="200" y="408"/><type>take crown</type><key name="return"/>
+  <click x="200" y="408"/><type>drop lamp</type><key name="return"/>
+  <click x="200" y="408"/><type>take crown</type><key name="return"/>
+  <click x="200" y="408"/><type>drop silver</type><key name="return"/>
+  <click x="200" y="408"/><type>take crown</type><key name="return"/>
+  <click x="200" y="408"/><type>d</type><key name="return"/>
+  <click x="200" y="408"/><type>look</type><key name="return"/>
+  <click x="200" y="408"/><type>e</type><key name="return"/>
+  <click x="200" y="408"/><type>look</type><key name="return"/>
+  <click x="200" y="408"/><type>drop crown</type><key name="return"/>
+  <click x="200" y="408"/><type>look</type><key name="return"/>
+  <snap name="end"/>
+  <wheel x="300" y="200" n="-9999"/>
+  <click x="574" y="415"/>
+  <snap name="again"/>
+</input>

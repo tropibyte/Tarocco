@@ -1,0 +1,28 @@
+#!/bin/bash
+# Opens stacks in real windows you can click and type in.
+#   ./play                     the shelf: click a picture to open that stack
+#   ./play calendar            one sample by name (./play list shows them)
+#   ./play my/stack.xml        any stack or project of yours, or an already compiled binary
+#   ./play --keep addressbook  the same, remembering what you changed until next time
+#   ./play --big calendar      twice the size
+# ctrl+Q or the window's close button ends a stack.
+set -u; cd "$(dirname "$0")"; B=build/release; P=build/play
+here=$(ls -d samples/*/ | xargs -n1 basename | tr '\n' ' ')
+keep=""; args=()
+while [ "${1:-}" = --keep ] || [ "${1:-}" = --big ]; do if [ "$1" = --keep ]; then keep=1; else args+=(--scale 2); fi; shift; done
+what=${1:-shelf}; [ $# -gt 0 ] && shift
+[ "$what" = list ] && { echo "$here"; exit 0; }
+if [ ! -x $B/taroc ] || [ ! -x $B/taroview ]; then
+  echo "Building first, about a minute."; mkdir -p build; { cmake -S . -B $B -G Ninja -DTARO_MODE=release && ninja -C $B taroc taroview; } > build/play.log 2>&1 || { echo "The build failed, see build/play.log"; exit 1; }
+fi
+mkdir -p $P
+if [ -f "samples/$what/$what.xml" ]; then src="samples/$what/$what.xml"; name=$what
+elif [ -f "$what" ]; then src=$what; name=$(basename "$what" .xml)
+else echo "There is no sample and no file called '$what'. The samples are: $here"; exit 1; fi
+case "$src" in *.xml) $B/taroc "$src" -o "$P/$name" || exit 1; app="$P/$name";; *) app=$src;; esac
+[ -n "$keep" ] && { args+=(--save "$P/$name.taroimage"); [ -f "$P/$name.taroimage" ] && "$app" --load "$P/$name.taroimage" --quiet 2>/dev/null && args+=(--load "$P/$name.taroimage"); }
+# what the stack prints appears here; "open NAME" from the shelf opens another window
+$B/taroview "$app" "${args[@]}" "$@" 2>&1 >/dev/null | while IFS= read -r l; do
+  case "$l" in "> open "*) n=${l#> open }; if [ -f "samples/$n/$n.xml" ]; then ./play "$n" & else echo "$l"; fi;; *) echo "$l";; esac
+done
+exit "${PIPESTATUS[0]}"

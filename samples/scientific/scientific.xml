@@ -1,0 +1,70 @@
+<stack format="1" name="Scientific" width="800" height="600" theme="light" fill="#eef1f6">
+  <script src="scientific.py"/>
+  <background id="b">
+    <script src="face.py"/>
+    <field id="entry" name="entry" rect="20,16,780,50" style="roundrect" lock_text="true" shared="true" font="mono" text_size="18"/>
+    <field id="result" name="result" rect="20,52,780,97" style="transparent" lock_text="true" shared="true" align="right" text_size="26"/>
+    <field id="history" name="history" rect="470,350,780,584" style="scrolling" lock_text="true" shared="true" font="mono" text_size="13"/>
+    <button id="k1" name="mode" label="DEG" rect="20,98,88,141" style="roundrect" fill="#e3e8f2" text_size="15" font="sans"/>
+    <button id="k2" name="M+" rect="94,98,162,141" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k3" name="MR" rect="168,98,236,141" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k4" name="MC" rect="242,98,310,141" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k5" name="del" rect="316,98,384,141" style="roundrect" fill="#ffe3df" text_size="18" font="sans"/>
+    <button id="k6" name="C" rect="390,98,458,141" style="roundrect" fill="#ffe3df" text_size="18" font="sans"/>
+    <button id="k7" name="sin" rect="20,147,88,190" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k8" name="cos" rect="94,147,162,190" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k9" name="tan" rect="168,147,236,190" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k10" name="asin" rect="242,147,310,190" style="roundrect" fill="#e3e8f2" text_size="15" font="sans"/>
+    <button id="k11" name="acos" rect="316,147,384,190" style="roundrect" fill="#e3e8f2" text_size="15" font="sans"/>
+    <button id="k12" name="atan" rect="390,147,458,190" style="roundrect" fill="#e3e8f2" text_size="15" font="sans"/>
+    <button id="k13" name="sinh" rect="20,196,88,239" style="roundrect" fill="#e3e8f2" text_size="15" font="sans"/>
+    <button id="k14" name="cosh" rect="94,196,162,239" style="roundrect" fill="#e3e8f2" text_size="15" font="sans"/>
+    <button id="k15" name="tanh" rect="168,196,236,239" style="roundrect" fill="#e3e8f2" text_size="15" font="sans"/>
+    <button id="k16" name="ln" rect="242,196,310,239" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k17" name="log" rect="316,196,384,239" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k18" name="exp" rect="390,196,458,239" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k19" name="sqrt" rect="20,245,88,288" style="roundrect" fill="#e3e8f2" text_size="15" font="sans"/>
+    <button id="k20" name="cbrt" rect="94,245,162,288" style="roundrect" fill="#e3e8f2" text_size="15" font="sans"/>
+    <button id="k21" name="x²" rect="168,245,236,288" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k22" name="^" rect="242,245,310,288" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k23" name="1/x" rect="316,245,384,288" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k24" name="!" rect="390,245,458,288" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k25" name="solve" rect="20,294,88,337" style="shadow" text_size="15" font="sans"/>
+    <button id="k26" name="diff" rect="94,294,162,337" style="shadow" text_size="15" font="sans"/>
+    <button id="k27" name="expand" rect="168,294,236,337" style="shadow" text_size="15" font="sans"/>
+    <button id="k28" name="simplify" rect="242,294,310,337" style="shadow" text_size="13" font="sans"/>
+    <button id="k29" name="integrate" rect="316,294,384,337" style="shadow" text_size="13" font="sans"/>
+    <button id="k30" name="plot" rect="390,294,458,337" style="shadow" text_size="15" font="sans"/>
+    <button id="k31" name="factor" rect="20,343,88,386" style="roundrect" fill="#e3e8f2" text_size="15" font="sans"/>
+    <button id="k32" name="gcd" rect="94,343,162,386" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k33" name="lcm" rect="168,343,236,386" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k34" name="ncr" rect="242,343,310,386" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k35" name="npr" rect="316,343,384,386" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k36" name="," rect="390,343,458,386" style="roundrect" fill="#e3e8f2" text_size="18" font="sans"/>
+    <button id="k37" name="7" rect="20,392,88,435" style="roundrect" text_size="18" font="sans"/>
+    <button id="k38" name="8" rect="94,392,162,435" style="roundrect" text_size="18" font="sans"/>
+    <button id="k39" name="9" rect="168,392,236,435" style="roundrect" text_size="18" font="sans"/>
+    <button id="k40" name="÷" rect="242,392,310,435" style="roundrect" text_size="18" font="sans"/>
+    <button id="k41" name="(" rect="316,392,384,435" style="roundrect" text_size="18" font="sans"/>
+    <button id="k42" name=")" rect="390,392,458,435" style="roundrect" text_size="18" font="sans"/>
+    <button id="k43" name="4" rect="20,441,88,484" style="roundrect" text_size="18" font="sans"/>
+    <button id="k44" name="5" rect="94,441,162,484" style="roundrect" text_size="18" font="sans"/>
+    <button id="k45" name="6" rect="168,441,236,484" style="roundrect" text_size="18" font="sans"/>
+    <button id="k46" name="×" rect="242,441,310,484" style="roundrect" text_size="18" font="sans"/>
+    <button id="k47" name="x" rect="316,441,384,484" style="roundrect" text_size="18" font="sans"/>
+    <button id="k48" name="=" rect="390,441,458,484" style="default" text_size="18" font="sans"/>
+    <button id="k49" name="1" rect="20,490,88,533" style="roundrect" text_size="18" font="sans"/>
+    <button id="k50" name="2" rect="94,490,162,533" style="roundrect" text_size="18" font="sans"/>
+    <button id="k51" name="3" rect="168,490,236,533" style="roundrect" text_size="18" font="sans"/>
+    <button id="k52" name="-" rect="242,490,310,533" style="roundrect" text_size="18" font="sans"/>
+    <button id="k53" name="pi" rect="316,490,384,533" style="roundrect" text_size="18" font="sans"/>
+    <button id="k54" name="e" rect="390,490,458,533" style="roundrect" text_size="18" font="sans"/>
+    <button id="k55" name="0" rect="20,539,88,582" style="roundrect" text_size="18" font="sans"/>
+    <button id="k56" name="." rect="94,539,162,582" style="roundrect" text_size="18" font="sans"/>
+    <button id="k57" name="E" rect="168,539,236,582" style="roundrect" text_size="18" font="sans"/>
+    <button id="k58" name="+" rect="242,539,310,582" style="roundrect" text_size="18" font="sans"/>
+    <button id="k59" name="ans" rect="316,539,384,582" style="roundrect" text_size="18" font="sans"/>
+    <button id="k60" name="abs" rect="390,539,458,582" style="roundrect" text_size="18" font="sans"/>
+  </background>
+  <card id="c" name="main" background="b"/>
+</stack>

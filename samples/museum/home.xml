@@ -1,0 +1,29 @@
+<stack format="1" name="Home" width="600" height="380" theme="classic" home="true">
+  <script><![CDATA[
+    opened: list[str] = []
+
+    def open_stack():
+        opened.append(this_stack().name)
+        print("home notes: opened", this_stack().name, "visit", len(opened))
+
+    def idle():
+        global heartbeat
+        heartbeat += 1
+
+    def lights(on: bool):
+        global dim
+        dim = not on
+        print("lights", "on" if on else "off")
+
+    def where_am_i():
+        return this_stack().name + "/" + this_card().name
+  ]]></script>
+  <background id="b"/>
+  <card id="c" name="home" background="b">
+    <field id="t" name="t" rect="40,40,560,120" style="transparent" text_size="40" font="serif" lock_text="true" align="center"><text>Home</text></field>
+    <button id="back" name="Back" rect="240,300,360,340" style="default"><script><![CDATA[
+def mouse_up():
+    go_back()
+]]></script></button>
+  </card>
+</stack>

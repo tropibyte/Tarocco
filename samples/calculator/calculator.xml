@@ -1,0 +1,21 @@
+<stack format="1" name="Calculator" width="300" height="420" theme="dark">
+  <script src="calculator.py"/>
+  <background id="bg">
+    <field id="display" name="display" rect="16,16,284,72" style="roundrect" align="right" text_size="30" font="mono" lock_text="true" shared="true"><text>0</text></field>
+    <field id="history" name="history" rect="16,340,284,404" style="scrolling" text_size="13" font="mono" lock_text="true" shared="true"/>
+  </background>
+  <card id="c" name="calc" background="bg">
+    <button id="k7" name="7" rect="16,88,76,128"/><button id="k8" name="8" rect="84,88,144,128"/><button id="k9" name="9" rect="152,88,212,128"/><button id="div" name="/" rect="224,88,284,128" style="shadow"/>
+    <button id="k4" name="4" rect="16,136,76,176"/><button id="k5" name="5" rect="84,136,144,176"/><button id="k6" name="6" rect="152,136,212,176"/><button id="mul" name="*" rect="224,136,284,176" style="shadow"/>
+    <button id="k1" name="1" rect="16,184,76,224"/><button id="k2" name="2" rect="84,184,144,224"/><button id="k3" name="3" rect="152,184,212,224"/><button id="sub" name="-" rect="224,184,284,224" style="shadow"/>
+    <button id="k0" name="0" rect="16,232,76,272"/><button id="dot" name="." rect="84,232,144,272"/><button id="par1" name="(" rect="152,232,180,272"/><button id="par2" name=")" rect="184,232,212,272"/><button id="add" name="+" rect="224,232,284,272" style="shadow"/>
+    <button id="clear" name="C" rect="16,284,144,324" style="opaque"><script><![CDATA[
+def mouse_up():
+    clear()
+]]></script></button>
+    <button id="eq" name="=" rect="152,284,284,324" style="default"><script><![CDATA[
+def mouse_up():
+    evaluate()
+]]></script></button>
+  </card>
+</stack>

@@ -1,0 +1,21 @@
+<input format="1">
+  <snap name="start"/>
+  <click x="40" y="100"/><click x="250" y="250"/><click x="110" y="150"/><click x="250" y="150"/><click x="180" y="200"/>
+  <snap name="entered"/>
+  <click x="210" y="300"/>
+  <snap name="result"/>
+  <type>/(2-2)</type>
+  <key name="return"/>
+  <snap name="error"/>
+  <type>(1+2)*(3+4)-1.5</type>
+  <click x="210" y="300"/>
+  <type>7//</type>
+  <key name="return"/>
+  <type>12(</type>
+  <key name="return"/>
+  <key name="escape"/>
+  <key name="backspace"/>
+  <type>-4*-2.25</type>
+  <key name="return"/>
+  <snap name="history"/>
+</input>

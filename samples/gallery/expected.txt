@@ -1,0 +1,70 @@
+@0 start
+= 68ed2335a73032a80d5ef7a3b3bb02db
+@1 snap buttons
+# snap buttons 820x600 f880a66ef978a4f9
+= 68ed2335a73032a80d5ef7a3b3bb02db
+@2 mouse_move 100,240
+= bc795fadcbfd170246b90ee531ce131c
+@3 snap buttons_hover
+# snap buttons_hover 820x600 12a77e6c091bc30f
+= bc795fadcbfd170246b90ee531ce131c
+@4 mouse_down 100,240
+= bbed554e7a4dc104ec784219bfe53120
+@5 snap buttons_down
+# snap buttons_down 820x600 d2c2db71687443bc
+= bbed554e7a4dc104ec784219bfe53120
+@6 mouse_up 100,240
+= 69b80818d84029d1f51b84e452a2401f
+@7 click 40,478
+= 737d314fb5e2965423513242b616e10d
+@8 click 40,540
+= 20191a68d242e3017641f36046e7d3a6
+@9 snap buttons_toggled
+# snap buttons_toggled 820x600 0d863a699cead94e
+= 20191a68d242e3017641f36046e7d3a6
+@10 key right
+= 379bf98a3594300b6c11968b40c37bdc
+@11 snap fields
+# snap fields 820x600 30113b4b53407fa6
+= 379bf98a3594300b6c11968b40c37bdc
+@12 click 60,225
+= b057fccb3f12289f78d244c0d23277eb
+@13 key home
+= 37fb0a3f803092e102ccd15e6a0002bd
+@14 snap fields_focus
+# snap fields_focus 820x600 ee5f7442d940377c
+= 37fb0a3f803092e102ccd15e6a0002bd
+@15 click 60,225
+= b057fccb3f12289f78d244c0d23277eb
+@16 click 100,225
+= 7ae966558803b558f35903db9fdf3bbd
+@17 key delete
+= 8961dfb48896aecfa0b2331cedce8db5
+@18 snap fields_cut
+# snap fields_cut 820x600 0e08c496ac3bfa09
+= 8961dfb48896aecfa0b2331cedce8db5
+@19 click 60,520
+= 9552a7490f68ea19f37a919a756ba832
+@20 wheel 60,520 60
+= ae34ce8750a689e3f2044d9947b64f1b
+@21 key select_all
+= 159bd3660506ef5676231deeaf3d3969
+@22 snap fields_scrolled
+# snap fields_scrolled 820x600 0df13bd6748754bf
+= 159bd3660506ef5676231deeaf3d3969
+@23 click 410,595
+= cf9a7ba07c7d4d792a9d16646ad9598a
+@24 key right
+= b066cc70016710343b412936a7bb5248
+@25 snap type
+# snap type 820x600 23a344dd61221321
+= b066cc70016710343b412936a7bb5248
+@26 key escape
+= b066cc70016710343b412936a7bb5248
+@27 click 815,300
+= 0db46f018a7d8e8e3e8f2db29554bd79
+@28 key right
+= 46a4ca1c7a8535f45476c6c69c0c85e5
+@29 snap fonts
+# snap fonts 820x600 cd44b02d82f3ce9b
+= 46a4ca1c7a8535f45476c6c69c0c85e5

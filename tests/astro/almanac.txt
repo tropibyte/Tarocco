@@ -1,0 +1,6 @@
+# Printed almanac times, local clock, to be matched exactly. Separate the columns with tabs.
+# "-" is not checked, "none" does not happen that day, two times are separated by a comma.
+# Add lines from any almanac (for example aa.usno.navy.mil) and run ./check calendar. USNO tables are in standard time: add the hour in summer.
+# city	date	sunrise	sunset	moonrise	moonset
+# for example:
+# London	2026-12-02	07:45	15:54	00:23	12:51

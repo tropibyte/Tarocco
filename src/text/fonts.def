@@ -1,0 +1,13 @@
+// The one table of font names: FONT(id, name, family, added style).
+// The first three are the bundled families. The rest are classic Macintosh names, so that old-style stacks render predictably.
+// Names match without regard to case; the spelling here is what scripts read back.
+FONT(SANS, "sans", SANS, 0)
+FONT(SERIF, "serif", SERIF, 0)
+FONT(MONO, "mono", MONO, 0)
+FONT(CHICAGO, "Chicago", SANS, TS_BOLD)
+FONT(GENEVA, "Geneva", SANS, 0)
+FONT(NEW_YORK, "New York", SERIF, 0)
+FONT(TIMES, "Times", SERIF, 0)
+FONT(HELVETICA, "Helvetica", SANS, 0)
+FONT(COURIER, "Courier", MONO, 0)
+FONT(MONACO, "Monaco", MONO, 0)

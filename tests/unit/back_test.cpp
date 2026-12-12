@@ -1,0 +1,20 @@
+#include <cstring>
+#include "tarotest.h"
+#include "elf/elf.h"
+#include "x64/x64.h"
+using namespace taro;
+static Opnd V(int v) { Opnd o; o.k = Opnd::V; o.v = v; return o; }
+static Opnd C(i64 i, char k = 'i') { Opnd o; o.k = Opnd::Imm; o.imm = i; o.kind = k; return o; }
+static IrFn base() { IrFn f; f.name = "t"; f.ctx = 0; f.kinds = {'i', 'i', 'i', 'f', 'r'}; f.blocks.resize(3); return f; }
+static Ins in(Op op, int dst, vector<Opnd> a = {}, int b1 = -1, int b2 = -1) { Ins i; i.op = op; i.dst = dst; i.a = a; i.b1 = b1; i.b2 = b2; return i; }
+TEST(ir_verifier_accepts, "IR-VERIFY") { IrFn f = base(); f.blocks[0].ins = {in(Op::Mov, 1, {C(5)}), in(Op::Br, -1, {V(1)}, 1, 2)}; f.blocks[1].ins = {in(Op::Add, 2, {V(1), C(1)}), in(Op::Ret, -1, {V(2)})}; f.blocks[2].ins = {in(Op::Ret, -1, {C(0)})}; EQ(ir_verify(f), string("")); }
+TEST(ir_verifier_rejects, "IR-VERIFY") {
+  auto bad = [](vector<Ins> b0, const char* why, vector<Ins> b1 = {}) { IrFn f = base(); f.ntry = 1; f.blocks[0].ins = b0; f.blocks[1].ins = b1.empty() ? vector<Ins>{in(Op::Ret, -1, {C(0)})} : b1; f.blocks[2].ins = {in(Op::Ret, -1, {C(0)})}; string e = ir_verify(f); if (e.find(why) == string::npos) tarotest::fail(__FILE__, __LINE__, string("wanted '") + why + "', got '" + e + "'"); };
+  Ins ret = in(Op::Ret, -1, {C(0)});
+  bad({in(Op::Mov, 1, {C(1)})}, "does not end with a terminator"); bad({ret, ret}, "terminator in the middle"); bad({}, "empty block"); bad({in(Op::Jmp, -1, {}, 9)}, "missing block"); bad({in(Op::Add, 3, {C(1), C(2)}), ret}, "destination must be i"); bad({in(Op::Add, 1, {C(1)}), ret}, "operand count"); bad({in(Op::Add, 1, {C(1), C(1, 'r')}), ret}, "operand 1 must be i"); bad({in(Op::FAdd, 3, {C(0, 'f'), C(0)}), ret}, "must be f"); bad({in(Op::Mov, 1, {V(2)}), ret}, "before it is written"); bad({in(Op::Mov, 4, {C(1)}), ret}, "kind mismatch"); bad({in(Op::Mov, 99, {C(1)}), ret}, "out of range"); bad({in(Op::Mov, 1, {V(77)}), ret}, "out of range"); bad({in(Op::Br, -1, {C(1)}, 1, -1)}, "two targets"); bad({in(Op::Cmp, 1, {C(1), C(0, 'r')}), ret}, "operand kinds"); bad({in(Op::Landing, 4), ret}, "", {}); bad({in(Op::GetField, 1, {C(1)}), ret}, "bad access");
+  Ins rt = in(Op::Rt, 1, {C(1)}); rt.n = RT_taro_idiv; bad({rt, ret}, "wrong operand count"); Ins r2 = in(Op::Rt, 1, {C(1), C(2)}); r2.n = RT_taro_idiv; bad({r2, ret}, "result kind"); Ins r3 = in(Op::Rt, 1, {C(1, 'r')}); r3.n = RT_taro_iabs; bad({r3, ret}, "must be i"); Ins r4 = in(Op::Rt, 1, {}); r4.n = RT_taro_enter; bad({r4, ret}, "returns nothing"); Ins tp = in(Op::TryPush, -1, {}, 1); tp.n = 5; bad({tp, ret}, "bad try"); Ins tq = in(Op::TryPush, -1, {}, 1); tq.n = 0; bad({tq, ret}, "landing must come first", {in(Op::Mov, 1, {C(1)}), in(Op::Landing, 4), ret});
+  bad({in(Op::Br, -1, {V(0)}, 1, 2)}, "before it is written", {in(Op::Mov, 2, {V(1)}), ret});
+}
+TEST(static_data, "IR-DATA") { Data d; d.alloc(16); u64 a = d.str("h\xC3\xA9"), b = d.str("h\xC3\xA9"), c = d.cstr("x"), e = d.cstr("x"); EQ(a, b); EQ(c, e); CHECK(a >= DATA_BASE && a % 8 == 0); HStr h; memcpy(&h, &d.bytes[a - DATA_BASE], offsetof(HStr, s)); EQ(h.len, (u64)3); EQ(h.cps, (u64)2); EQ(h.h.mark, HK_STATIC); d.put64(DATA_BASE, 0x1122334455667788ull); EQ(d.get64(DATA_BASE), 0x1122334455667788ull); }
+TEST(elf_rejects_garbage, "ELF-LINK") { Template t; string err; CHECK(!elf_read("", &t, &err)); CHECK(!elf_read(string(200, 'x'), &t, &err)); string fake("\177ELF\2\1", 6); fake += string(200, '\0'); CHECK(!elf_read(fake, &t, &err)); Template u; u.bytes = string(64, '\0'); string out; CHECK(!elf_link(u, "c", "d", &out, &err)); }
+TEST(layout_contract, "IR-DATA") { EQ(offsetof(CD, vt), (size_t)88); EQ(offsetof(HInst, v), (size_t)40); EQ(offsetof(HTuple, v), (size_t)16); EQ(offsetof(TryRecX64, landing), (size_t)64); EQ(offsetof(TryRecX64, roots), (size_t)96); EQ(offsetof(Shadow, v), (size_t)24); EQ(sizeof(VarSlot), (size_t)16); EQ(sizeof(MsgD), (size_t)24); EQ(sizeof(ScriptD), (size_t)24); EQ(sizeof(VarD), (size_t)40); EQ(sizeof(PosD), (size_t)24); EQ(sizeof(Program), (size_t)128); }

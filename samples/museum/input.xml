@@ -1,0 +1,28 @@
+<input format="1">
+  <snap name="lobby"/>
+  <tick n="3"/>
+  <click x="40" y="215"/>
+  <click x="40" y="292"/>
+  <click x="100" y="140"/>
+  <click x="280" y="140"/>
+  <snap name="tri"/>
+  <click x="530" y="300"/>
+  <click x="530" y="300"/>
+  <snap name="giant"/>
+  <click x="80" y="120"/>
+  <click x="80" y="120"/>
+  <click x="80" y="120"/>
+  <click x="80" y="120"/>
+  <click x="400" y="300"/>
+  <snap name="hall"/>
+  <click x="300" y="200"/>
+  <click x="530" y="40"/>
+  <snap name="home"/>
+  <click x="300" y="320"/>
+  <send target="Lobby" message="greet"><arg type="str">injected</arg></send>
+  <send target="Lobby/door" message="greet"><arg type="int">5</arg></send>
+  <send target="Lobby/door" message="nosuch"/>
+  <send target="Lobby/zzz" message="greet"/>
+  <send target="Dinosaurs/b" message="lights"><arg type="bool">true</arg></send>
+  <key name="right"/><key name="right"/><key name="left"/><key name="end"/><key name="home"/>
+</input>

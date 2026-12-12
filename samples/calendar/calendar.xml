@@ -1,0 +1,67 @@
+<stack format="1" name="Calendar" width="960" height="640" theme="light" fill="#f3f5f9">
+  <script src="astro.py"/>
+  <background id="b" name="month">
+    <script src="calendar.py"/>
+    <field id="title" name="title" rect="24,18,340,62" style="transparent" text_size="30" text_style="bold" lock_text="true" shared="true"/>
+    <button id="prev" name="prev" label="‹" rect="352,22,396,58" text_size="22"/>
+    <button id="next" name="next" label="›" rect="404,22,448,58" text_size="22"/>
+    <button id="today" name="today" label="Today" rect="460,22,540,58"/>
+    <button id="city" name="city" label="Next city" rect="832,22,936,58" style="shadow"/>
+    <field id="place" name="place" rect="600,24,826,56" style="transparent" lock_text="true" shared="true" align="right" text_size="14" color="#56607a"/>
+    <field id="w0" name="w0" rect="24,84,104,112" style="transparent" lock_text="true" shared="true" align="center" text_size="14" color="#56607a"><text>Mon</text></field>
+    <field id="w1" name="w1" rect="110,84,190,112" style="transparent" lock_text="true" shared="true" align="center" text_size="14" color="#56607a"><text>Tue</text></field>
+    <field id="w2" name="w2" rect="196,84,276,112" style="transparent" lock_text="true" shared="true" align="center" text_size="14" color="#56607a"><text>Wed</text></field>
+    <field id="w3" name="w3" rect="282,84,362,112" style="transparent" lock_text="true" shared="true" align="center" text_size="14" color="#56607a"><text>Thu</text></field>
+    <field id="w4" name="w4" rect="368,84,448,112" style="transparent" lock_text="true" shared="true" align="center" text_size="14" color="#56607a"><text>Fri</text></field>
+    <field id="w5" name="w5" rect="454,84,534,112" style="transparent" lock_text="true" shared="true" align="center" text_size="14" color="#56607a"><text>Sat</text></field>
+    <field id="w6" name="w6" rect="540,84,620,112" style="transparent" lock_text="true" shared="true" align="center" text_size="14" color="#56607a"><text>Sun</text></field>
+    <button id="d0" name="d0" label="" rect="24,116,104,188" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d1" name="d1" label="" rect="110,116,190,188" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d2" name="d2" label="" rect="196,116,276,188" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d3" name="d3" label="" rect="282,116,362,188" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d4" name="d4" label="" rect="368,116,448,188" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d5" name="d5" label="" rect="454,116,534,188" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d6" name="d6" label="" rect="540,116,620,188" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d7" name="d7" label="" rect="24,194,104,266" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d8" name="d8" label="" rect="110,194,190,266" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d9" name="d9" label="" rect="196,194,276,266" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d10" name="d10" label="" rect="282,194,362,266" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d11" name="d11" label="" rect="368,194,448,266" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d12" name="d12" label="" rect="454,194,534,266" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d13" name="d13" label="" rect="540,194,620,266" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d14" name="d14" label="" rect="24,272,104,344" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d15" name="d15" label="" rect="110,272,190,344" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d16" name="d16" label="" rect="196,272,276,344" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d17" name="d17" label="" rect="282,272,362,344" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d18" name="d18" label="" rect="368,272,448,344" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d19" name="d19" label="" rect="454,272,534,344" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d20" name="d20" label="" rect="540,272,620,344" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d21" name="d21" label="" rect="24,350,104,422" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d22" name="d22" label="" rect="110,350,190,422" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d23" name="d23" label="" rect="196,350,276,422" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d24" name="d24" label="" rect="282,350,362,422" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d25" name="d25" label="" rect="368,350,448,422" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d26" name="d26" label="" rect="454,350,534,422" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d27" name="d27" label="" rect="540,350,620,422" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d28" name="d28" label="" rect="24,428,104,500" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d29" name="d29" label="" rect="110,428,190,500" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d30" name="d30" label="" rect="196,428,276,500" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d31" name="d31" label="" rect="282,428,362,500" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d32" name="d32" label="" rect="368,428,448,500" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d33" name="d33" label="" rect="454,428,534,500" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d34" name="d34" label="" rect="540,428,620,500" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d35" name="d35" label="" rect="24,506,104,578" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d36" name="d36" label="" rect="110,506,190,578" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d37" name="d37" label="" rect="196,506,276,578" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d38" name="d38" label="" rect="282,506,362,578" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d39" name="d39" label="" rect="368,506,448,578" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d40" name="d40" label="" rect="454,506,534,578" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <button id="d41" name="d41" label="" rect="540,506,620,578" style="roundrect" align="left" text_size="18" auto_hilite="false"/>
+    <field id="date" name="date" rect="648,84,936,116" style="transparent" lock_text="true" shared="true" text_size="17" text_style="bold"/>
+    <field id="report" name="report" rect="648,120,936,350" style="roundrect" lock_text="true" shared="true" text_size="17"/>
+    <field id="moonbox" name="moonbox" rect="648,362,936,478" style="opaque" lock_text="true" shared="true" fill="#141a2b" radius="10"/>
+    <field id="nl" name="nl" rect="648,484,936,508" style="transparent" lock_text="true" shared="true" text_size="13" color="#56607a"><text>Note for this day</text></field>
+    <field id="note" name="note" rect="648,508,936,616" shared="true"/>
+  </background>
+  <card id="c" name="calendar" background="b"/>
+</stack>

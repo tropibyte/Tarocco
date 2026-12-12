@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The example from Architecture.MD: a background button and field shared by two cards. -->
+<stack format="1" name="Counter" width="480" height="300" theme="light">
+  <script><![CDATA[
+    total: int = 0
+
+    def bump(by):
+        global total
+        total += by
+        bg_field("count").text = str(total)
+  ]]></script>
+
+  <background id="b1" name="main">
+    <field id="title" name="title" rect="24,18,456,52" style="transparent" text_size="24" text_style="bold" lock_text="true" shared="true"><text>Counter</text></field>
+    <field id="f1" name="count" rect="24,64,160,108" text_size="26" align="right" lock_text="true"/>
+    <button id="u1" name="Next" rect="356,244,456,280" style="default">
+      <script><![CDATA[
+        def mouse_up():
+            go_next()
+      ]]></script>
+    </button>
+  </background>
+
+  <card id="c1" name="one" background="b1">
+    <fieldtext field="f1">0</fieldtext>
+    <button id="u2" name="Add" rect="24,124,124,160" label="Add 1">
+      <script><![CDATA[
+        def mouse_up():
+            bump(1)
+      ]]></script>
+    </button>
+    <button id="u3" name="AddTen" rect="136,124,236,160" label="Add 10" style="shadow">
+      <script><![CDATA[
+        def mouse_up():
+            bump(10)
+      ]]></script>
+    </button>
+  </card>
+  <card id="c2" name="two" background="b1" fill="#e8f0ff">
+    <fieldtext field="f1">-</fieldtext>
+    <field id="note" name="note" rect="24,124,456,220" style="roundrect"><text>Each card keeps its own text in the background field. Type here.</text></field>
+  </card>
+</stack>

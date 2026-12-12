@@ -1,0 +1,55 @@
+<stack format="1" name="Shelf" width="860" height="640" theme="light">
+  <script>
+# The first thing to open: ./play shows this card, and opens the stack whose picture is clicked.
+opened: list[str] = []
+
+def mouse_up():
+    t = target()
+    if isinstance(t, Button):
+        opened.append(t.name)
+        cd_field("note").text = "Opening " + t.name + " in its own window"
+        print("open " + t.name)
+
+def mouse_enter():
+    t = target()
+    if isinstance(t, Button):
+        t.border = "#2f6fed"
+        t.border_width = 3
+
+def mouse_leave():
+    t = target()
+    if isinstance(t, Button):
+        t.border = "#c9d0dc"
+        t.border_width = 1
+  </script>
+  <background id="b"/>
+  <card id="c" name="shelf" background="b">
+    <paint src="shelf.png"/>
+    <field id="title" name="title" rect="20,16,420,60" style="transparent" lock_text="true" text_size="32" text_style="bold"><text>Tarocco</text></field>
+    <field id="note" name="note" rect="22,58,838,84" style="transparent" lock_text="true" color="#56607a" text_size="15"><text>Click a stack to open it. Every window is one native program; ctrl+Q or the close button ends it.</text></field>
+    <field id="t0" name="t0" rect="28,218,210,246" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Address Book</text></field>
+    <button id="s0" name="addressbook" label="" rect="24,92,214,252" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t1" name="t1" rect="234,218,416,246" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Calendar</text></field>
+    <button id="s1" name="calendar" label="" rect="230,92,420,252" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t2" name="t2" rect="440,218,622,246" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Scientific</text></field>
+    <button id="s2" name="scientific" label="" rect="436,92,626,252" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t3" name="t3" rect="646,218,828,246" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Paintbox</text></field>
+    <button id="s3" name="paintbox" label="" rect="642,92,832,252" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t4" name="t4" rect="28,394,210,422" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Life</text></field>
+    <button id="s4" name="life" label="" rect="24,268,214,428" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t5" name="t5" rect="234,394,416,422" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Adventure</text></field>
+    <button id="s5" name="adventure" label="" rect="230,268,420,428" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t6" name="t6" rect="440,394,622,422" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Language Tour</text></field>
+    <button id="s6" name="tour" label="" rect="436,268,626,428" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t7" name="t7" rect="646,394,828,422" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Museum</text></field>
+    <button id="s7" name="museum" label="" rect="642,268,832,428" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t8" name="t8" rect="28,570,210,598" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Contacts</text></field>
+    <button id="s8" name="contacts" label="" rect="24,444,214,604" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t9" name="t9" rect="234,570,416,598" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Calculator</text></field>
+    <button id="s9" name="calculator" label="" rect="230,444,420,604" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t10" name="t10" rect="440,570,622,598" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Counter</text></field>
+    <button id="s10" name="counter" label="" rect="436,444,626,604" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+    <field id="t11" name="t11" rect="646,570,828,598" style="transparent" lock_text="true" align="center" text_size="15" text_style="bold"><text>Widget Gallery</text></field>
+    <button id="s11" name="gallery" label="" rect="642,444,832,604" style="transparent" border="#c9d0dc" border_width="1" radius="12"/>
+  </card>
+</stack>

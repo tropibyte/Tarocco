@@ -1,0 +1,21 @@
+<input format="1" date="2026-08-12T09:30:00">
+  <snap name="start"/>
+  <click x="100" y="150"/>
+  <click x="300" y="260"/>
+  <snap name="other_day"/>
+  <click x="760" y="560"/>
+  <type>Perseids tonight!</type>
+  <click x="374" y="40"/>
+  <click x="426" y="40"/>
+  <snap name="note_kept"/>
+  <click x="880" y="40"/>
+  <snap name="new_york"/>
+  <key name="right"/><key name="right"/><key name="up"/><key name="end"/><key name="right"/>
+  <click x="880" y="40"/><click x="880" y="40"/><click x="880" y="40"/><click x="880" y="40"/><click x="880" y="40"/><click x="880" y="40"/>
+  <snap name="tromso"/>
+  <click x="374" y="40"/><click x="374" y="40"/>
+  <key name="home"/>
+  <snap name="midnight_sun"/>
+  <click x="500" y="40"/>
+  <tick n="300"/>
+</input>

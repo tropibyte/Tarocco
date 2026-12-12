@@ -1,0 +1,292 @@
+@0 start
+= 146345a9755cb91ce79014643ad27da4
+@1 snap start
+# snap start 640x450 6b6f83d177017a77
+= 146345a9755cb91ce79014643ad27da4
+@2 click 452,345
+> > north
+> Great Hall. Dust lies on everything. You see: apple, suit of armour. Ways: down, east, south, up.
+= 91743640b37ea9691de78c5aa6775594
+@3 click 452,413
+> > south
+> The Gate.
+= d66431a2698a190f332078b65774d634
+@4 click 200,408
+= 370e45ca0ccfe73a8235f9b634190bc9
+@5 type
+= b32ebedad3690468299bd3d6865d69cb
+@6 key return
+> > look
+> The Gate. An iron gate in a high wall. You see: brass lamp, sign. Ways: north.
+= 2ecea33381c5cd0139c375cc1656eb76
+@7 click 200,408
+= 2ecea33381c5cd0139c375cc1656eb76
+@8 type
+= 66de83823d934b0c77d2f1c02e45b305
+@9 key return
+> > look sign
+> Trespassers will not be welcomed
+= 30985bb72494e4f61a0e6145d79c4f94
+@10 click 200,408
+= 30985bb72494e4f61a0e6145d79c4f94
+@11 type
+= 1686a0a489f61e50151e6df49329bdae
+@12 key return
+> > take sign
+> That is more than you can carry.
+= 674ad798d63781dc2cfb0992484ac62f
+@13 click 200,408
+= 674ad798d63781dc2cfb0992484ac62f
+@14 type
+= 13512291c7def38ede928bd0ea376224
+@15 key return
+> > take lamp
+> Taken.
+= 18d68e800a6b33ded732fcca973d8aa9
+@16 click 200,408
+= 18d68e800a6b33ded732fcca973d8aa9
+@17 type
+= a8b5d17e641df96effea7e4acf9d154a
+@18 key return
+> > n
+> Great Hall.
+= 7591351be6844a0207c2e7aa92f8519e
+@19 click 200,408
+= 7591351be6844a0207c2e7aa92f8519e
+@20 type
+= e208697d3463e4cab094231c9dd0f3bf
+@21 key return
+> > take armour
+> That is more than you can carry.
+= b4d53aac9ce9b4701a914c1b750c78f7
+@22 click 200,408
+= b4d53aac9ce9b4701a914c1b750c78f7
+@23 type
+= 710e04d7b874178b8fff70ad4fb726de
+@24 key return
+> > take all
+> Taken: apple
+= 725818c23d1a661ec35183ef02d8d764
+@25 click 200,408
+= 725818c23d1a661ec35183ef02d8d764
+@26 type
+= 40b5f644c9c81f9be051120342cb3c7f
+@27 key return
+> > eat apple
+> You eat the apple. You feel stronger.
+= 073c9262395eaa839895eee14614011a
+@28 click 200,408
+= 073c9262395eaa839895eee14614011a
+@29 type
+= ec7d1c40b748d109215d2d5799ccd825
+@30 key return
+> > east
+> The way east is locked. You need the rusty key.
+* beep
+= 275343d6a840ccc25a8bd4bc33d3bc2e
+@31 snap middle
+# snap middle 640x450 a216e7147e78d6b8
+= 275343d6a840ccc25a8bd4bc33d3bc2e
+@32 click 200,408
+= 275343d6a840ccc25a8bd4bc33d3bc2e
+@33 type
+= 484fcc2b56d1c230fd0c3fa752ccad75
+@34 key return
+> > up
+> The way up is locked. You need the silver key.
+* beep
+= accb91b31b4328e3c98d86ef850c973f
+@35 click 200,408
+= accb91b31b4328e3c98d86ef850c973f
+@36 type
+= b388bc92e5da1847195553ce42576663
+@37 key return
+> > dance
+> I do not know how to 'dance'.
+= 8e0594a46d90d927ba3ab4db4a511c96
+@38 click 200,408
+= 8e0594a46d90d927ba3ab4db4a511c96
+@39 type
+= bafb46026e35f2407b29b39ab24677f9
+@40 key return
+> > down
+> It is pitch dark.
+= 23b1e2c1f9fd3edd8cc95baed20c030b
+@41 click 200,408
+= 23b1e2c1f9fd3edd8cc95baed20c030b
+@42 type
+= a69ad446ffa80bf3f4e861e7e1a26cba
+@43 key return
+> > take key
+> You grope about in the dark and find nothing.
+= f1526c53b99421543cf3d66351597d57
+@44 click 200,408
+= f1526c53b99421543cf3d66351597d57
+@45 type
+= 3e27df87b7d7baceb037fb84cb8c970e
+@46 key return
+> > use lamp
+> The lamp is lit.
+= 98989d6c9e58d49a565fda101f606742
+@47 click 200,408
+= 98989d6c9e58d49a565fda101f606742
+@48 type
+= 22e25dbbd33bd73bdb9978f7c6761372
+@49 key return
+> > look
+> Cellar. Cold and damp. You see: rusty key, silver key. Ways: up.
+= dba980f01c207f093d069b0a8405d9d8
+@50 click 200,408
+= dba980f01c207f093d069b0a8405d9d8
+@51 type
+= 5bc7da65c826c355c431d2c068e4f81d
+@52 key return
+> > take silver key
+> Taken.
+= 0afbd22a570bf05357b7d11ef66775eb
+@53 click 200,408
+= 0afbd22a570bf05357b7d11ef66775eb
+@54 type
+= 356dda7fac7a124d5b1af5650c6b52d6
+@55 key return
+> > take rusty
+> Taken.
+= 37aa0a9185b7ef16d3bb6508d597bc4a
+@56 click 200,408
+= 37aa0a9185b7ef16d3bb6508d597bc4a
+@57 type
+= 8b7b2060ffe476fcee4c4b718c7a8b6d
+@58 key return
+> > u
+> Great Hall.
+= 47161ccf8cd48a1e5189a44d87ccbf7c
+@59 click 200,408
+= 47161ccf8cd48a1e5189a44d87ccbf7c
+@60 type
+= b4c7a8f4781cd2a53db1e6d73a58e970
+@61 key return
+> > use silver
+> Click. The way up is open.
+= b99e86b3b38937080c67c45224ad90a2
+@62 click 200,408
+= b99e86b3b38937080c67c45224ad90a2
+@63 type
+= 0793ac9974799c04450247afce3500e9
+@64 key return
+> > use rusty
+> Click. The way east is open.
+= fea8e44ba36a399a8dbb53441443fab6
+@65 click 200,408
+= fea8e44ba36a399a8dbb53441443fab6
+@66 type
+= cca5cf41b8b67540a2301d57d6afd984
+@67 key return
+> > u
+> Tower Room. The wind sings in the windows. You see: golden crown. Ways: down.
+= 57a1348672334cb4d434e7f377face3f
+@68 click 200,408
+= 57a1348672334cb4d434e7f377face3f
+@69 type
+= 536f167ac6f74aa91ebd11cfc332607f
+@70 key return
+> > look crown
+> Heavier than it looks. The lamp burns low.
+= ce647d93160ea83e806979806165b171
+@71 click 200,408
+= ce647d93160ea83e806979806165b171
+@72 type
+= ff26421db5c3f255dca496f0c47fb7e6
+@73 key return
+> > take crown
+> Taken.
+= 2a81312b5b9086b9e722d8ff570c9791
+@74 click 200,408
+= 2a81312b5b9086b9e722d8ff570c9791
+@75 type
+= 4e39c5fbc90cc962bf7e77502dd1f5f9
+@76 key return
+> > drop lamp
+> Dropped.
+= 56c648224725935d796da021f1605c41
+@77 click 200,408
+= 56c648224725935d796da021f1605c41
+@78 type
+= ef2c08289b3e6cb481cb6c3b4e13d43b
+@79 key return
+> > take crown
+> There is no crown here.
+= af95ffd61bdbdc3c51d9e9679219851f
+@80 click 200,408
+= af95ffd61bdbdc3c51d9e9679219851f
+@81 type
+= ee0271de434b4a83ddc178d95a218bed
+@82 key return
+> > drop silver
+> Dropped. The lamp flickers and goes out.
+= f7a678259609eee780d8be55736bf2fb
+@83 click 200,408
+= f7a678259609eee780d8be55736bf2fb
+@84 type
+= 965fcf95c13adb5445be58f4bd1ff399
+@85 key return
+> > take crown
+> There is no crown here.
+= 42677d6c998a4c83a42a622334ccad4a
+@86 click 200,408
+= 42677d6c998a4c83a42a622334ccad4a
+@87 type
+= f046cce12fa9a7ea6ebf36f230ec3e10
+@88 key return
+> > d
+> Great Hall.
+= 285410260aadea1551ef16f2ff549a74
+@89 click 200,408
+= 285410260aadea1551ef16f2ff549a74
+@90 type
+= e5381b37fbd51d288d513ccb54dd3c44
+@91 key return
+> > look
+> Great Hall. Dust lies on everything. You see: suit of armour. Ways: down, east, south, up.
+= 1233d48f49542789e90a404203268302
+@92 click 200,408
+= 1233d48f49542789e90a404203268302
+@93 type
+= 48b7078da6998957e846bea82301e04f
+@94 key return
+> > e
+> Secret Garden. A statue stands bare-headed among roses. Ways: west.
+= db1c6b13f2e05b01e772a342b14b3ef7
+@95 click 200,408
+= db1c6b13f2e05b01e772a342b14b3ef7
+@96 type
+= 17325f75714bc2c8c266ed633f9e0c2c
+@97 key return
+> > look
+> Secret Garden. A statue stands bare-headed among roses. Ways: west.
+= 651a7eab55abbe4b22a764fa84be4a73
+@98 click 200,408
+= 651a7eab55abbe4b22a764fa84be4a73
+@99 type
+= a342e661ce19a7a88f98cb5f1e6c63a0
+@100 key return
+> > drop crown
+> You crown the statue. It smiles. You have won in 34 turns.
+= f012541d8c0f76694573164cf070772b
+@101 click 200,408
+= f012541d8c0f76694573164cf070772b
+@102 type
+= e188db846b4f8e81abde666008cdb42f
+@103 key return
+> > look
+> It is over. Press New game.
+= 41e6ad92894c39f7a0d4a25075049326
+@104 snap end
+# snap end 640x450 a8adc8462984674f
+= 41e6ad92894c39f7a0d4a25075049326
+@105 wheel 300,200 -9999
+= 208d090354079919576e4d39d18ecd8b
+@106 click 574,415
+= da5c2f1eeefd7cd00a76082cf8a34b44
+@107 snap again
+# snap again 640x450 6b6f83d177017a77
+= da5c2f1eeefd7cd00a76082cf8a34b44

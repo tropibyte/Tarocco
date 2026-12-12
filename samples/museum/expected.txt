@@ -1,0 +1,87 @@
+@0 start
+> home notes: opened Lobby visit 1
+= 6491f46ccf024b0fd8a39ac6d413d1ed
+@1 snap lobby
+# snap lobby 600x380 9ed3f502eb7eb176
+= 6491f46ccf024b0fd8a39ac6d413d1ed
+@2 tick 3
+= 942fffaecbf158d31ad11c67f86d397a
+@3 click 40,215
+> lights off
+> dim True heartbeat 3 The hall says: hello you
+= a92d05e285bd4010c16a0e60c4d61c0a
+@4 click 40,292
+= e3be34f7184270797b52bea1d1626b24
+@5 click 100,140
+= 3d2eb7ea01c04b155c1ccd8e94a966cb
+@6 click 280,140
+> home notes: opened Dinosaurs visit 2
+= 27f7fead6fa82910d5aa72ef52296cc9
+@7 snap tri
+# snap tri 600x380 30ca2562c4ecc2de
+= 27f7fead6fa82910d5aa72ef52296cc9
+@8 click 530,300
+= 76632fb54422a29484fffd2b1cd06e6a
+@9 click 530,300
+= 107ed1254cc7291c22e2299ca58aac36
+@10 snap giant
+# snap giant 600x380 f77c42a059556158
+= 107ed1254cc7291c22e2299ca58aac36
+@11 click 80,120
+> 5
+> again Odd Odd
+= cdc46a1d350f5239891d7814b2bddaa0
+@12 click 80,120
+> 10
+> again Odd Odd
+= 28f0a47a9d1a302cddd75e88381c841b
+@13 click 80,120
+! ZeroDivisionError: integer division or modulo by zero
+!   at dinosaurs.xml:63 in mouse_up
+= 757b3e793739209b63ae546b6d78ba93
+@14 click 80,120
+> -10
+> again Odd Odd
+= 7b903bed1f50e1142e6133072afa393b
+@15 click 400,300
+> home notes: opened Lobby visit 3
+= 9d57b4d8d82c8aa809bc064dbdaf9b32
+@16 snap hall
+# snap hall 600x380 8ae597d5124448bd
+= 9d57b4d8d82c8aa809bc064dbdaf9b32
+@17 click 300,200
+= da7f088bc9538835b34cd36324e8b769
+@18 click 530,40
+> home notes: opened Home visit 4
+= 7d380610115ccc3aeafa732e38fb948c
+@19 snap home
+# snap home 600x380 f3b4e275c77e02e8
+= 7d380610115ccc3aeafa732e38fb948c
+@20 click 300,320
+> home notes: opened Lobby visit 5
+= abbd3f3240e42082eb73851dcd119a36
+@21 send Lobby greet
+= abbd3f3240e42082eb73851dcd119a36
+@22 send Lobby/door greet
+! bad arguments for greet
+= abbd3f3240e42082eb73851dcd119a36
+@23 send Lobby/door nosuch
+! TaroError: no handler for message 'nosuch'
+!   at engine:0 in send
+= abbd3f3240e42082eb73851dcd119a36
+@24 send Lobby/zzz greet
+! no object Lobby/zzz
+= abbd3f3240e42082eb73851dcd119a36
+@25 send Dinosaurs/b lights
+> lights on
+= 8167dc0bbd28fc051eb238d7c9f86d6e
+@26 key right
+= f63e7b469c033e0535a10366a1cc40f6
+@27 key right
+= fc469a092a39296485b02c2d5a4651e2
+@28 key left
+= ff5106cdc2ac086f12fc3f377a17c142
+@29 key end
+= e9a3a63a35264d735f2ff9af36adb98e
+@30 key home
+= a5a3a1580efa2e9af0df8e65b8761b8e

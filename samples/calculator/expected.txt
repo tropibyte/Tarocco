@@ -1,0 +1,56 @@
+@0 start
+= a427fee8c7816ea36b8d728b493899b6
+@1 snap start
+# snap start 300x420 d3080bcd585f74b6
+= a427fee8c7816ea36b8d728b493899b6
+@2 click 40,100
+= c06d2c9f93f9c0ef0e94b6f2ecad10fe
+@3 click 250,250
+= d7b875a1ed67a22d743e7951c69c4b17
+@4 click 110,150
+= e1c6811684bfae438971a255431712bd
+@5 click 250,150
+= 52d224b94330ae044c0a3e318ae1e5eb
+@6 click 180,200
+= 3ec8b123e2d68f2e60684cc8276f4c9a
+@7 snap entered
+# snap entered 300x420 58bbd064e22481f0
+= 3ec8b123e2d68f2e60684cc8276f4c9a
+@8 click 210,300
+= aa17ad0501acc51a972032bd16adf13b
+@9 snap result
+# snap result 300x420 e07d1f7e1c9667a9
+= aa17ad0501acc51a972032bd16adf13b
+@10 type
+= 429da6d956dc1d5a189b58cfc8438342
+@11 key return
+> error: cannot divide by zero
+= 0c53b197a7ee49c1339e41469014240c
+@12 snap error
+# snap error 300x420 34700af2cace241d
+= 0c53b197a7ee49c1339e41469014240c
+@13 type
+= af99d2861a6841cac51159ef7fc8ae5c
+@14 click 210,300
+= 185af141c7187e712458414248678c69
+@15 type
+= 5d9bcb943c54fc3c7d2d4e94b212b0d5
+@16 key return
+> error: expected a number, found '/'
+= 750f12bf3974fc02e6fba0d09ba4f75a
+@17 type
+= bea6dac908a7e85bc6786d39efb73ca2
+@18 key return
+> error: unexpected '('
+= 35e7653206758bb875be2fa23665180f
+@19 key escape
+= 35e7653206758bb875be2fa23665180f
+@20 key backspace
+= 69e8deb5c82c34b97fbeb715319bb206
+@21 type
+= f20a3fcf05a40ab87711d4dd77cb05ad
+@22 key return
+= a134c8050cdf2f5034467c3be1dc083a
+@23 snap history
+# snap history 300x420 254b0ed327532eef
+= a134c8050cdf2f5034467c3be1dc083a

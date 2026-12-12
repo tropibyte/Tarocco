@@ -1,0 +1,67 @@
+<stack format="1" name="Lobby" width="600" height="380" fill="#f3ead8">
+  <script><![CDATA[
+    steps: list[str] = []
+
+    def note(who: str):
+        steps.append(who)
+
+    def mouse_up():
+        note("lobby stack saw " + target().name)
+
+    def greet(name: str):
+        return "Welcome, " + name
+
+    def open_card():
+        bg_field("trail").text = " > ".join([c for c in steps][-4:])
+  ]]></script>
+  <background id="b" name="hall">
+    <script><![CDATA[
+      def mouse_up():
+          note("hall")
+          forward()
+
+      def greet(name: str):
+          return "The hall says: " + forward_greeting(name)
+
+      def forward_greeting(name: str):
+          return "hello " + name
+    ]]></script>
+    <field id="trail" name="trail" rect="20,330,580,364" shared="true" lock_text="true" style="opaque" text_size="13"/>
+    <button id="exit" name="Home" rect="480,20,580,56" style="link"><script><![CDATA[
+def mouse_up():
+    note("exit button")
+    go(stack("Home"))
+    forward()
+]]></script></button>
+  </background>
+  <card id="door" name="door" background="b">
+    <field id="h" name="h" rect="20,20,460,80" style="transparent" text_size="36" font="serif" lock_text="true"><text>The Museum</text></field>
+    <button id="enter" name="Enter" rect="20,120,180,164" style="default"><script><![CDATA[
+def mouse_up():
+    note("enter")
+    forward()
+]]></script></button>
+    <button id="dino" name="Dinosaurs" rect="200,120,360,164" style="shadow"><script><![CDATA[
+def mouse_up():
+    note("dino button")
+    go(stack("Dinosaurs"))
+    note(where_am_i())
+    forward()
+]]></script></button>
+    <button id="sw" name="Lights" rect="20,200,180,232" style="checkbox" hilite="true"><script><![CDATA[
+def mouse_up():
+    global dim, heartbeat
+    lights(cd_button("Lights").hilite)
+    print("dim", dim, "heartbeat", heartbeat, greet("you"))
+]]></script></button>
+    <button id="r1" name="Adult" rect="20,240,180,272" style="radio" family="1" hilite="true"/>
+    <button id="r2" name="Child" rect="20,276,180,308" style="radio" family="1"/>
+  </card>
+  <card id="hall2" name="hall" background="b" fill="#e4efe6">
+    <script><![CDATA[
+      def mouse_up():
+          note("hall card")
+          forward()
+    ]]></script>
+  </card>
+</stack>

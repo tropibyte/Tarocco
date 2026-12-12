@@ -1,0 +1,22 @@
+<input format="1">
+  <snap name="start"/>
+  <click x="60" y="140"/>
+  <click x="180" y="140"/>
+  <click x="60" y="140"/>
+  <snap name="after_add"/>
+  <mouse_move x="400" y="260"/>
+  <snap name="hover"/>
+  <mouse_down x="400" y="260"/>
+  <snap name="pressed"/>
+  <mouse_up x="400" y="260"/>
+  <snap name="second"/>
+  <click x="200" y="150"/>
+  <key name="end"/>
+  <type> Hello!</type>
+  <key name="left" shift="true"/>
+  <key name="left" shift="true"/>
+  <snap name="typed"/>
+  <click x="400" y="260"/>
+  <snap name="back"/>
+  <key name="left"/>
+</input>

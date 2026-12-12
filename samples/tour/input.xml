@@ -1,0 +1,31 @@
+<input format="1" date="2026-07-04T12:00:00">
+  <click x="60" y="388"/>
+  <snap name="numbers"/>
+  <click x="634" y="388"/>
+  <click x="60" y="388"/>
+  <snap name="text"/>
+  <click x="634" y="388"/>
+  <click x="60" y="388"/>
+  <snap name="collections"/>
+  <click x="634" y="388"/>
+  <click x="60" y="388"/>
+  <snap name="classes"/>
+  <click x="634" y="388"/>
+  <click x="60" y="388"/>
+  <snap name="errors"/>
+  <click x="634" y="388"/>
+  <click x="60" y="388"/>
+  <snap name="objects"/>
+  <click x="280" y="388"/>
+  <send target="Tour/c5" message="visit"/>
+  <click x="60" y="388"/>
+  <snap name="objects_again"/>
+  <click x="634" y="388"/>
+  <click x="60" y="388"/>
+  <snap name="messages"/>
+  <click x="280" y="388"/>
+  <send target="Tour/c6" message="scaled"><arg type="float">0.5</arg></send>
+  <tool name="pencil"/><mouse_down x="500" y="385"/><mouse_up x="560" y="390"/><tool name="browse"/>
+  <save name="tour"/>
+  <click x="634" y="388"/>
+</input>
